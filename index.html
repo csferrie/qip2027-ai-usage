@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>QIP 2027 — Disclosed AI Usage Across Accepted Papers</title>
+  <meta name="description" content="Full-text and LaTeX-source audit of publicly disclosed AI usage across all 224 accepted papers (185 talks, 261 arXiv preprints) at QIP 2027: 71.4% of papers and 95.7% of October 2026 preprints." />
+  <meta property="og:title" content="QIP 2027 — Disclosed AI Usage Across Accepted Papers" />
+  <meta property="og:description" content="71.4% of QIP 2027 accepted papers (160/224) and 95.7% of October 2026 preprints publicly disclosed AI usage. Explore the monthly surge, models, roles, and full 261-preprint audit." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #edf2f7;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --link: #2563eb;
+      --pill-bg: #f1f5f9;
+      --pill-active-bg: #0f172a;
+      --pill-active-ink: #ffffff;
+      --c1: #2563eb;
+      --c2: #e11d48;
+      --c3: #d97706;
+      --c4: #7c3aed;
+      --c5: #059669;
+      --c-none: #cbd5e1;
+      --c-warn: #d97706;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: #243045;
+      --border-soft: #1b2538;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --link: #60a5fa;
+      --pill-bg: #1e293b;
+      --pill-active-bg: #3b82f6;
+      --pill-active-ink: #ffffff;
+      --c1: #3b82f6;
+      --c2: #fb7185;
+      --c3: #f59e0b;
+      --c4: #a78bfa;
+      --c5: #34d399;
+      --c-none: #334155;
+      --c-warn: #fbbf24;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 28px 24px 56px; }
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--c1);
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 640px) {
+      h1 { font-size: 28px; }
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      appearance: none;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .icon-btn:hover { border-color: var(--muted); text-decoration: none; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi-value { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 4px 0 2px; }
+    @media (min-width: 640px) { .kpi-value { font-size: 30px; } }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Cards & Layout */
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    @media (min-width: 640px) { .card { padding: 20px; } }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .card-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Segmented Pills */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pills-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+    .pills-scroll::-webkit-scrollbar { display: none; }
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-ink);
+      border-color: var(--pill-active-bg);
+    }
+    .pill:hover:not([aria-pressed="true"]) { color: var(--ink); border-color: var(--muted); }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+    .line-sw { width: 14px; height: 3px; border-radius: 2px; flex-shrink: 0; display: inline-block; }
+
+    /* Tap-friendly inspection bar below chart */
+    .inspector {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+    }
+    .inspector-title { font-weight: 700; color: var(--ink); }
+    .inspector-metrics { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); }
+    .inspector-metrics strong { color: var(--ink); }
+
+    /* Responsive Label-Above-Bar Rows (zero overflow at 320px!) */
+    .bar-list { display: flex; flex-direction: column; gap: 11px; }
+    .bar-row { display: flex; flex-direction: column; gap: 4px; }
+    .bar-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .bar-label { color: var(--ink); font-weight: 500; min-width: 0; }
+    .bar-val { color: var(--muted); font-weight: 600; white-space: nowrap; flex-shrink: 0; font-size: 12.5px; }
+    .bar-val strong { color: var(--ink); }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 260ms ease;
+    }
+
+    /* Segmented Proportional Bar */
+    .seg-bar {
+      display: flex;
+      width: 100%;
+      height: 22px;
+      border-radius: 8px;
+      overflow: hidden;
+      gap: 2px;
+      background: var(--card-2);
+    }
+    .seg-piece {
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 140ms ease, transform 140ms ease;
+    }
+    .seg-piece:hover, .seg-piece.active { opacity: 0.82; }
+
+    /* Donut Layout */
+    .donut-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (min-width: 520px) {
+      .donut-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+      }
+    }
+    .donut-stats {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stat-note {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Explorer Controls & Mobile Cards */
+    .explorer-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .search-row { flex-direction: row; }
+    }
+    .search-input, .select-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus, .select-input:focus { border-color: var(--c1); }
+    @media (min-width: 600px) {
+      .select-input { width: 210px; flex-shrink: 0; }
+    }
+    .explorer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .paper-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .paper-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .paper-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+    }
+    .badge-plenary {
+      border-color: var(--c4);
+      color: var(--c4);
+    }
+    .paper-title {
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.35;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .paper-authors {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card-2);
+      color: var(--muted);
+    }
+    .quote-details {
+      margin-top: 2px;
+      font-size: 12.5px;
+    }
+    .quote-details summary {
+      cursor: pointer;
+      color: var(--link);
+      font-weight: 500;
+      user-select: none;
+    }
+    .quote-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--c1);
+      background: var(--card);
+      border-radius: 0 8px 8px 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .load-more-btn {
+      appearance: none;
+      background: var(--card-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .load-more-btn:hover { border-color: var(--muted); }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    svg text { font-family: inherit; }
+    .svg-col { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div>
+        <div class="eyebrow">QIP 2027 · Full-Text &amp; LaTeX Source Audit</div>
+        <h1>How Many QIP 2027 Papers Used AI?</h1>
+        <p class="subtitle">
+          185 talks · 224 accepted papers · 261 arXiv preprints ·
+          <a href="https://qipconference.org/2027/accepted-papers/" target="_blank" rel="noopener">Official list</a>
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="icon-btn" href="qip2027_audit_table.csv" download title="Download full 261-preprint CSV">↓ CSV</a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Headline statistics">
+      <div class="kpi">
+        <div class="kpi-label">Accepted Papers</div>
+        <div class="kpi-value num" style="color:var(--c1)">71.4%</div>
+        <div class="kpi-sub num">160 / 224 · 152 substantive</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Accepted Talks</div>
+        <div class="kpi-value num" style="color:var(--c2)">70.8%</div>
+        <div class="kpi-sub num">131 / 185 · 127 substantive</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">arXiv Preprints</div>
+        <div class="kpi-value num" style="color:var(--c3)">66.7%</div>
+        <div class="kpi-sub num">174 / 261 · 165 substantive</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Oct 2026 Peak</div>
+        <div class="kpi-value num" style="color:var(--c4)">95.7%</div>
+        <div class="kpi-sub num">44 / 46 · 41 substantive</div>
+      </div>
+    </section>
+
+    <main class="stack">
+      <!-- Panel 1: Monthly Surge & Model Wave -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Adoption Surge Across 2025–2026</h2>
+            <p class="card-desc" id="temp-desc">Tap or hover any month · By initial arXiv ID month (N = 261 preprints)</p>
+          </div>
+          <div class="pills">
+            <button class="pill" aria-pressed="true" data-temp="adoption">Adoption Surge</button>
+            <button class="pill" aria-pressed="false" data-temp="wave">Model Wave</button>
+          </div>
+        </div>
+        <div class="legend" id="temp-legend"></div>
+        <div id="temp-chart" style="width:100%;"></div>
+        <div class="inspector" id="temp-inspector" aria-live="polite"></div>
+      </section>
+
+      <!-- Row 2: Unit Breakdown + Providers/Models -->
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Breakdown by Unit</h2>
+              <p class="card-desc">Substantive research AI vs. writing-only vs. no disclosure</p>
+            </div>
+          </div>
+          <div class="pills-scroll" id="unit-pills" style="margin-bottom:14px;"></div>
+          <div class="donut-layout">
+            <div id="donut-svg"></div>
+            <div class="donut-stats" id="donut-stats"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Providers &amp; Named Models</h2>
+              <p class="card-desc">100% of provider-naming preprints (139/139) included OpenAI</p>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;">Provider Combinations (N = 174, tap a slice)</div>
+            <div class="seg-bar" id="prov-bar"></div>
+            <div class="inspector" id="prov-inspector" style="margin-top:8px;"></div>
+          </div>
+          <div style="padding-top:12px;border-top:1px solid var(--border-soft);">
+            <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;">Specific Model Families Cited (multi-label, out of 174)</div>
+            <div class="bar-list" id="model-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Row 3: Roles -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>How Authors Used AI</h2>
+            <p class="card-desc">Across the 174 AI-disclosing arXiv preprints (multi-label)</p>
+          </div>
+          <div class="pills">
+            <button class="pill" aria-pressed="true" data-roleview="single">By Role</button>
+            <button class="pill" aria-pressed="false" data-roleview="combo">Top Stacks</button>
+          </div>
+        </div>
+        <div class="bar-list" id="role-list"></div>
+      </section>
+
+      <!-- Section 4: Full 261-Preprint Interactive Explorer -->
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Explore All 261 arXiv Preprints</h2>
+            <p class="card-desc">Search titles, authors, models, or tap any paper to read its verbatim AI statement</p>
+          </div>
+        </div>
+        <div class="explorer-controls">
+          <div class="search-row">
+            <input id="q-search" class="search-input" type="search" placeholder="Search title, author, arXiv ID, model, or quote…" autocomplete="off" />
+            <select id="q-provider" class="select-input" aria-label="Filter by provider">
+              <option value="ALL">All providers</option>
+              <option value="OpenAI">OpenAI (ChatGPT / GPT / Codex)</option>
+              <option value="Anthropic">Anthropic (Claude / Opus / Fable)</option>
+              <option value="Google">Google (Gemini / DeepMind)</option>
+              <option value="Unspecified">Unspecified AI / LLM</option>
+            </select>
+          </div>
+          <div class="pills-scroll" id="exp-pills">
+            <button class="pill" aria-pressed="true" data-ef="all">All (261)</button>
+            <button class="pill" aria-pressed="false" data-ef="plenary">Plenary (22)</button>
+            <button class="pill" aria-pressed="false" data-ef="sub">Substantive AI (165)</button>
+            <button class="pill" aria-pressed="false" data-ef="edit">Writing Only (7)</button>
+            <button class="pill" aria-pressed="false" data-ef="unsp">Unspecified Role (2)</button>
+            <button class="pill" aria-pressed="false" data-ef="no">No AI Disclosed (87)</button>
+          </div>
+        </div>
+        <div class="explorer-meta">
+          <span id="exp-count" class="num">Loading 261 preprints…</span>
+          <a href="qip2027_audit_table.csv" download>Download full CSV</a>
+        </div>
+        <div class="paper-list" id="paper-list"></div>
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+          <button class="load-more-btn" id="load-more-btn" type="button">Show more papers</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <strong>Caveat &amp; policy context:</strong> QIP 2027 required a private HotCRP generative-AI contribution field (not published) and <em>encouraged</em> public disclosure on arXiv for substantive AI use, exempting minor copy-editing. These figures therefore measure <strong>publicly disclosed AI usage</strong> and represent a lower bound.
+      </div>
+      <div>
+        <strong>Audit verification:</strong> All 261 linked arXiv preprints were downloaded in full (257 HTML5 + 4 LaTeX source), individually checked to filter false positives (e.g., <em>Google Quantum AI</em>, <em>MIT-IBM Watson AI Lab</em>, <em>Generalized Probabilistic Theories</em> ["GPT"], and citations to prior work), and all 87 non-AI preprints were cross-checked directly against raw arXiv LaTeX/PDF sources and arXiv comments.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Theme initialization
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    function setTheme(t) {
+      root.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+      try { localStorage.setItem("qip2027-theme", t); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("qip2027-theme"); } catch (_) { return null; } })();
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+    themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    // Verified datasets
+    const MONTHLY = [
+      { label: "≤Dec '25", short: "≤25", total: 14, yes: 2,  sub: 2,  other: 0, no: 12, pct: 14.3, subPct: 14.3, gpt55: 1, sol56: 1, astra6: 1, claude: 0, google: 0, unspModel: 1 },
+      { label: "Jan '26",  short: "J",   total: 5,  yes: 1,  sub: 0,  other: 1, no: 4,  pct: 20.0, subPct: 0.0,  gpt55: 0, sol56: 0, astra6: 0, claude: 0, google: 0, unspModel: 0 },
+      { label: "Feb '26",  short: "F",   total: 8,  yes: 1,  sub: 1,  other: 0, no: 7,  pct: 12.5, subPct: 12.5, gpt55: 0, sol56: 1, astra6: 0, claude: 0, google: 0, unspModel: 0 },
+      { label: "Mar '26",  short: "M",   total: 11, yes: 2,  sub: 2,  other: 0, no: 9,  pct: 18.2, subPct: 18.2, gpt55: 1, sol56: 1, astra6: 0, claude: 0, google: 0, unspModel: 1 },
+      { label: "Apr '26",  short: "A",   total: 11, yes: 4,  sub: 4,  other: 0, no: 7,  pct: 36.4, subPct: 36.4, gpt55: 2, sol56: 0, astra6: 1, claude: 2, google: 1, unspModel: 0 },
+      { label: "May '26",  short: "M",   total: 16, yes: 6,  sub: 5,  other: 1, no: 10, pct: 37.5, subPct: 31.2, gpt55: 2, sol56: 1, astra6: 2, claude: 0, google: 0, unspModel: 1 },
+      { label: "Jun '26",  short: "J",   total: 15, yes: 3,  sub: 2,  other: 1, no: 12, pct: 20.0, subPct: 13.3, gpt55: 0, sol56: 1, astra6: 1, claude: 1, google: 0, unspModel: 1 },
+      { label: "Jul '26",  short: "J",   total: 28, yes: 18, sub: 18, other: 0, no: 10, pct: 64.3, subPct: 64.3, gpt55: 6, sol56: 8, astra6: 5, claude: 5, google: 0, unspModel: 4 },
+      { label: "Aug '26",  short: "A",   total: 22, yes: 19, sub: 17, other: 2, no: 3,  pct: 86.4, subPct: 77.3, gpt55: 5, sol56: 9, astra6: 2, claude: 5, google: 0, unspModel: 5 },
+      { label: "Sep '26",  short: "S",   total: 85, yes: 74, sub: 73, other: 1, no: 11, pct: 87.1, subPct: 85.9, gpt55: 11, sol56: 35, astra6: 31, claude: 18, google: 6, unspModel: 14 },
+      { label: "Oct '26",  short: "O",   total: 46, yes: 44, sub: 41, other: 3, no: 2,  pct: 95.7, subPct: 89.1, gpt55: 11, sol56: 19, astra6: 21, claude: 9, google: 1, unspModel: 8 }
+    ];
+
+    const UNITS = [
+      { key: "papers",    label: "Papers (224)",      n: 224, sub: 152, edit: 6, unsp: 2, expNo: 1, no: 63, note: "Strict (every linked preprint YES): 145 / 224 (64.7%)." },
+      { key: "talks",     label: "Talks (185)",       n: 185, sub: 127, edit: 3, unsp: 1, expNo: 1, no: 53, note: "Strict (every merged paper in talk YES): 125 / 185 (67.6%)." },
+      { key: "preprints", label: "Preprints (261)",   n: 261, sub: 165, edit: 7, unsp: 2, expNo: 2, no: 85, note: "Exactly two-thirds (174 / 261) of unique arXiv preprints." },
+      { key: "plenary",   label: "Plenary (17)",      n: 17,  sub: 10,  edit: 3, unsp: 0, expNo: 0, no: 4,  note: "Plenary talks: 9 / 13 (69.2%) total · 7 / 13 (53.8%) substantive." },
+      { key: "contrib",   label: "Contributed (207)", n: 207, sub: 142, edit: 3, unsp: 2, expNo: 1, no: 59, note: "Contributed talks: 122 / 172 (70.9%) total · 120 / 172 (69.8%) substantive." }
+    ];
+
+    const PROVIDERS = [
+      { label: "OpenAI only",                 count: 93, color: "var(--c1)" },
+      { label: "OpenAI + Anthropic",          count: 37, color: "var(--c4)" },
+      { label: "Unspecified AI / LLM only",   count: 35, color: "var(--c-none)" },
+      { label: "OpenAI + Google",             count: 5,  color: "var(--c5)" },
+      { label: "OpenAI + Anthropic + Google", count: 3,  color: "var(--c2)" },
+      { label: "OpenAI + Grammarly",          count: 1,  color: "var(--c3)" }
+    ];
+
+    const MODELS = [
+      { label: "GPT-5.6 / Sol",          count: 76, color: "var(--c1)" },
+      { label: "GPT-6 / Astra",          count: 64, color: "var(--c2)" },
+      { label: "ChatGPT / GPT-5.5",      count: 34, color: "var(--c3)" },
+      { label: "Claude Opus (4.6–5.5)",  count: 19, color: "var(--c4)" },
+      { label: "Claude Fable (5 / 5.1)", count: 16, color: "var(--c4)" },
+      { label: "OpenAI Codex",           count: 12, color: "var(--c1)" },
+      { label: "Gemini (incl. Argon)",   count: 6,  color: "var(--c5)" },
+      { label: "Claude Code",            count: 5,  color: "var(--c4)" },
+      { label: "DeepMind / DeepReview",  count: 2,  color: "var(--c5)" }
+    ];
+
+    const ROLES_SINGLE = [
+      { label: "Proofs, math & verification", count: 159, pct: 91.4, color: "var(--c1)" },
+      { label: "Writing, editing & figures",  count: 126, pct: 72.4, color: "var(--c2)" },
+      { label: "Literature / bib search",     count: 33,  pct: 19.0, color: "var(--c3)" },
+      { label: "Coding & numerics",           count: 25,  pct: 14.4, color: "var(--c4)" },
+      { label: "Lean 4 formalization",        count: 3,   pct: 1.7,  color: "var(--c5)" },
+      { label: "Unspecified role",            count: 2,   pct: 1.1,  color: "var(--subtle)" }
+    ];
+
+    const ROLES_COMBO = [
+      { label: "Proofs + Writing",                   count: 78, pct: 44.8, color: "var(--c1)" },
+      { label: "Proofs / Math only",                 count: 37, pct: 21.3, color: "var(--c2)" },
+      { label: "Proofs + Writing + Lit Review",      count: 21, pct: 12.1, color: "var(--c3)" },
+      { label: "Proofs + Writing + Coding",          count: 8,  pct: 4.6,  color: "var(--c4)" },
+      { label: "Proofs + Writing + Coding + Lit",    count: 6,  pct: 3.4,  color: "var(--c5)" },
+      { label: "Writing / Editing only",             count: 6,  pct: 3.4,  color: "var(--c-warn)" },
+      { label: "Proofs + Coding",                    count: 4,  pct: 2.3,  color: "var(--c4)" },
+      { label: "Other stacks (Lean 4, coding, etc.)",count: 14, pct: 8.0,  color: "var(--subtle)" }
+    ];
+
+    // 1. Dynamic-width responsive Temporal SVG (zero horizontal scroll at any width!)
+    let tempMode = "adoption";
+    let activeMonth = 10; // default Oct '26
+    const tempWrap = document.getElementById("temp-chart");
+    const tempLeg = document.getElementById("temp-legend");
+    const tempInsp = document.getElementById("temp-inspector");
+    const tempDesc = document.getElementById("temp-desc");
+
+    function updateTempInspector() {
+      const d = MONTHLY[activeMonth];
+      if (tempMode === "adoption") {
+        tempInsp.innerHTML = `
+          <div class="inspector-title">${d.label} (${d.total} preprints)</div>
+          <div class="inspector-metrics num">
+            <span>Disclosed AI: <strong>${d.yes}/${d.total} (${d.pct}%)</strong></span>
+            <span>Substantive: <strong>${d.sub} (${d.subPct}%)</strong></span>
+            ${d.other ? `<span>Editorial/Unspec: <strong>${d.other}</strong></span>` : ""}
+            <span>No AI: <strong>${d.no}</strong></span>
+          </div>
+        `;
+      } else {
+        tempInsp.innerHTML = `
+          <div class="inspector-title">${d.label} (${d.yes} AI preprints)</div>
+          <div class="inspector-metrics num">
+            <span>GPT-5.6/Sol: <strong>${d.sol56}</strong></span>
+            <span>GPT-6/Astra: <strong>${d.astra6}</strong></span>
+            <span>Claude: <strong>${d.claude}</strong></span>
+            <span>GPT-5.5: <strong>${d.gpt55}</strong></span>
+            <span>Google: <strong>${d.google}</strong></span>
+          </div>
+        `;
+      }
+    }
+
+    function renderTemporal() {
+      const W = Math.max(280, Math.floor(tempWrap.clientWidth || 340));
+      const narrow = W < 540;
+      const H = narrow ? 236 : 272;
+      const ml = narrow ? 30 : 40;
+      const mr = narrow ? 36 : 46;
+      const mt = 24;
+      const mb = 30;
+      const pw = W - ml - mr;
+      const ph = H - mt - mb;
+      const step = pw / MONTHLY.length;
+
+      if (tempMode === "adoption") {
+        tempDesc.textContent = "Tap or hover any month · By initial arXiv ID month (N = 261 preprints)";
+        tempLeg.innerHTML = `
+          <span class="leg-item"><span class="dot" style="background:var(--c1)"></span>Substantive AI</span>
+          <span class="leg-item"><span class="dot" style="background:var(--c3)"></span>Editorial / Unspec</span>
+          <span class="leg-item"><span class="dot" style="background:var(--c-none)"></span>No AI</span>
+          <span class="leg-item"><span class="line-sw" style="background:var(--c2)"></span>% AI</span>
+        `;
+        const maxV = 90;
+        const barW = Math.max(12, Math.min(38, step * 0.62));
+        const yV = v => mt + ph - (v / maxV) * ph;
+        const yP = p => mt + ph - (p / 100) * ph;
+
+        let svg = "";
+        for (const p of [0, 50, 100]) {
+          const y = yP(p);
+          svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="var(--border)" stroke-dasharray="${p === 0 ? '' : '3 3'}" />`;
+          svg += `<text x="${W - mr + 5}" y="${y + 4}" font-size="11.5" fill="var(--c2)">${p}%</text>`;
+        }
+        for (const v of [0, 45, 90]) {
+          const y = yV(v);
+          svg += `<text x="${ml - 5}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${v}</text>`;
+        }
+
+        const xJul = ml + 7 * step;
+        svg += `<line x1="${xJul}" y1="${mt}" x2="${xJul}" y2="${mt + ph}" stroke="var(--c-warn)" stroke-dasharray="3 3" />`;
+        svg += `<text x="${Math.min(xJul + 4, W - mr - 92)}" y="${mt - 8}" font-size="11.5" font-weight="700" fill="var(--c-warn)">Jul '26 surge</text>`;
+
+        const pts = [];
+        MONTHLY.forEach((d, i) => {
+          const cx = ml + i * step + step / 2;
+          const x = cx - barW / 2;
+          const hSub = (d.sub / maxV) * ph;
+          const hOth = (d.other / maxV) * ph;
+          const hNo = (d.no / maxV) * ph;
+          const ySub = mt + ph - hSub;
+          const yOth = ySub - hOth;
+          const yNo = yOth - hNo;
+          pts.push([cx, yP(d.pct)]);
+          const isAct = i === activeMonth;
+          svg += `
+            <g class="svg-col" data-i="${i}">
+              <rect x="${ml + i * step}" y="${mt}" width="${step}" height="${ph + mb}" fill="${isAct ? 'var(--card-2)' : 'transparent'}" fill-opacity="${isAct ? '0.75' : '0'}" rx="4" />
+              <rect x="${x}" y="${yNo}" width="${barW}" height="${Math.max(0, hNo)}" fill="var(--c-none)" rx="2" />
+              <rect x="${x}" y="${yOth}" width="${barW}" height="${Math.max(0, hOth)}" fill="var(--c3)" />
+              <rect x="${x}" y="${ySub}" width="${barW}" height="${Math.max(0, hSub)}" fill="var(--c1)" rx="2" />
+              <text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="${isAct ? '700' : '400'}" fill="${isAct ? 'var(--ink)' : 'var(--muted)'}">${narrow ? d.short : d.label}</text>
+            </g>
+          `;
+        });
+
+        const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        svg += `<path d="${path}" fill="none" stroke="var(--c2)" stroke-width="2.5" stroke-linejoin="round" style="pointer-events:none" />`;
+        pts.forEach((p, i) => {
+          const isAct = i === activeMonth;
+          svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${isAct ? 5.5 : 3.8}" fill="var(--c2)" stroke="var(--card)" stroke-width="1.8" style="pointer-events:none" />`;
+          if (i === 0 || i === 10 || (isAct && i !== 0 && i !== 10)) {
+            const dx = i === 10 ? -6 : (i === 0 ? 4 : 0);
+            const dy = p[1] < mt + 18 ? 16 : -9;
+            svg += `<text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--c2)" style="pointer-events:none">${MONTHLY[i].pct}%</text>`;
+          }
+        });
+
+        tempWrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;user-select:none;" role="img" aria-label="Monthly AI adoption surge">${svg}</svg>`;
+      } else {
+        tempDesc.textContent = "Tap or hover any month · Monthly preprint mentions per model generation";
+        const series = [
+          { key: "sol56",  label: "GPT-5.6 / Sol", color: "var(--c1)" },
+          { key: "astra6", label: "GPT-6 / Astra", color: "var(--c2)" },
+          { key: "claude", label: "Claude",        color: "var(--c4)" },
+          { key: "gpt55",  label: "GPT-5.5",       color: "var(--c3)" },
+          { key: "google", label: "Google",        color: "var(--c5)" }
+        ];
+        tempLeg.innerHTML = series.map(s => `<span class="leg-item"><span class="line-sw" style="background:${s.color}"></span>${s.label}</span>`).join("");
+
+        const maxV = 38;
+        const yV = v => mt + ph - (v / maxV) * ph;
+        let svg = "";
+        for (const v of [0, 15, 30]) {
+          const y = yV(v);
+          svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="var(--border)" stroke-dasharray="${v === 0 ? '' : '3 3'}" />`;
+          svg += `<text x="${ml - 5}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${v}</text>`;
+        }
+
+        MONTHLY.forEach((d, i) => {
+          const cx = ml + i * step + step / 2;
+          const isAct = i === activeMonth;
+          svg += `
+            <g class="svg-col" data-i="${i}">
+              <rect x="${ml + i * step}" y="${mt}" width="${step}" height="${ph + mb}" fill="${isAct ? 'var(--card-2)' : 'transparent'}" fill-opacity="${isAct ? '0.8' : '0'}" rx="4" />
+              <text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="${isAct ? '700' : '400'}" fill="${isAct ? 'var(--ink)' : 'var(--muted)'}">${narrow ? d.short : d.label}</text>
+            </g>
+          `;
+        });
+
+        series.forEach(s => {
+          const pts = MONTHLY.map((d, i) => [ml + i * step + step / 2, yV(d[s.key])]);
+          const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+          svg += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" style="pointer-events:none" />`;
+          pts.forEach((p, i) => {
+            if (MONTHLY[i][s.key] > 0) {
+              svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${i === activeMonth ? 4.8 : 3.2}" fill="${s.color}" stroke="var(--card)" stroke-width="1.5" style="pointer-events:none" />`;
+            }
+          });
+        });
+
+        tempWrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;user-select:none;" role="img" aria-label="Monthly model generation wave">${svg}</svg>`;
+      }
+
+      tempWrap.querySelectorAll(".svg-col").forEach(g => {
+        const select = () => {
+          activeMonth = +g.dataset.i;
+          renderTemporal();
+        };
+        g.addEventListener("click", select);
+        g.addEventListener("mouseenter", () => { if (window.matchMedia("(hover:hover)").matches) select(); });
+      });
+      updateTempInspector();
+    }
+
+    document.querySelectorAll("button[data-temp]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("button[data-temp]").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        tempMode = b.dataset.temp;
+        renderTemporal();
+      });
+    });
+
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => renderTemporal()).observe(tempWrap);
+    } else {
+      window.addEventListener("resize", renderTemporal);
+    }
+
+    // 2. Unit Donut
+    const unitPills = document.getElementById("unit-pills");
+    UNITS.forEach((u, i) => {
+      const b = document.createElement("button");
+      b.className = "pill";
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.textContent = u.label;
+      b.addEventListener("click", () => {
+        unitPills.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        renderDonut(u);
+      });
+      unitPills.appendChild(b);
+    });
+
+    function renderDonut(u) {
+      const yes = u.sub + u.edit + u.unsp;
+      const pct = (100 * yes / u.n).toFixed(1);
+      const segs = [
+        { label: "Substantive AI", count: u.sub, color: "var(--c1)" },
+        { label: "Writing / Lit only", count: u.edit, color: "var(--c3)" },
+        { label: "Unspecified role", count: u.unsp, color: "var(--c4)" },
+        { label: "Explicit No Substantive", count: u.expNo, color: "var(--c2)" },
+        { label: "No AI disclosed", count: u.no, color: "var(--c-none)" }
+      ].filter(s => s.count > 0);
+
+      const R = 64, C = 2 * Math.PI * R;
+      let off = 0, arcs = "";
+      segs.forEach(s => {
+        const len = (s.count / u.n) * C;
+        arcs += `<circle cx="84" cy="84" r="${R}" fill="none" stroke="${s.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 84 84)" />`;
+        off += len;
+      });
+      document.getElementById("donut-svg").innerHTML = `
+        <svg width="168" height="168" viewBox="0 0 168 168" style="display:block;flex-shrink:0;">
+          ${arcs}
+          <text x="84" y="81" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">${pct}%</text>
+          <text x="84" y="100" text-anchor="middle" font-size="12" fill="var(--muted)">${yes} / ${u.n}</text>
+        </svg>
+      `;
+      document.getElementById("donut-stats").innerHTML = segs.map(s => `
+        <div class="stat-row">
+          <span class="leg-item"><span class="dot" style="background:${s.color}"></span>${s.label}</span>
+          <span class="mono" style="font-weight:600;">${s.count} (${(100 * s.count / u.n).toFixed(1)}%)</span>
+        </div>
+      `).join("") + `<div class="stat-note">${u.note}</div>`;
+    }
+
+    // 3. Providers & Specific Models (label-above-bar)
+    let activeProv = 0;
+    function renderProviders() {
+      const bar = document.getElementById("prov-bar");
+      bar.innerHTML = PROVIDERS.map((p, i) => `
+        <div class="seg-piece ${i === activeProv ? 'active' : ''}" data-pi="${i}" style="width:${(100 * p.count / 174).toFixed(2)}%;background:${p.color};" title="${p.label}: ${p.count}"></div>
+      `).join("");
+      const p = PROVIDERS[activeProv];
+      document.getElementById("prov-inspector").innerHTML = `
+        <span class="leg-item"><span class="dot" style="background:${p.color}"></span><strong style="color:var(--ink)">${p.label}</strong></span>
+        <span class="mono"><strong>${p.count}</strong> / 174 (${(100 * p.count / 174).toFixed(1)}%)</span>
+      `;
+      bar.querySelectorAll(".seg-piece").forEach(el => {
+        const pick = () => { activeProv = +el.dataset.pi; renderProviders(); };
+        el.addEventListener("click", pick);
+        el.addEventListener("mouseenter", () => { if (window.matchMedia("(hover:hover)").matches) pick(); });
+      });
+    }
+
+    function renderBarList(elId, rows, maxVal, denom) {
+      document.getElementById(elId).innerHTML = rows.map(r => {
+        const pct = r.pct !== undefined ? r.pct : +(100 * r.count / denom).toFixed(1);
+        const w = Math.max(2, (r.count / maxVal) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span class="bar-label">${r.label}</span>
+              <span class="bar-val num"><strong>${r.count}</strong> (${pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%;background:${r.color};"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let roleMode = "single";
+    function renderRoles() {
+      if (roleMode === "single") {
+        renderBarList("role-list", ROLES_SINGLE, 174, 174);
+      } else {
+        renderBarList("role-list", ROLES_COMBO, 85, 174);
+      }
+    }
+    document.querySelectorAll("button[data-roleview]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("button[data-roleview]").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        roleMode = b.dataset.roleview;
+        renderRoles();
+      });
+    });
+
+    // 4. Full 261-preprint searchable mobile card explorer
+    let ALL_RECORDS = [];
+    let expFilter = "all";
+    let expProvider = "ALL";
+    let expQuery = "";
+    let expLimit = 20;
+
+    const ROLE_NAMES = {
+      proofs_math: "Proofs / Math",
+      writing_editing: "Writing / Editing",
+      literature_review: "Lit Review",
+      coding_numerics: "Coding / Numerics",
+      formalization: "Lean 4",
+      other_or_unspecified: "Unspecified"
+    };
+    const STATUS_META = {
+      sub:   { label: "Substantive AI", color: "var(--c1)" },
+      edit:  { label: "Writing Only",   color: "var(--c3)" },
+      unsp:  { label: "AI (Unspec.)",   color: "var(--c4)" },
+      expno: { label: "Explicit No AI", color: "var(--c2)" },
+      no:    { label: "No Disclosure",  color: "var(--c-none)" }
+    };
+
+    function escHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function renderExplorer() {
+      const q = expQuery.trim().toLowerCase();
+      const filtered = ALL_RECORDS.filter(r => {
+        if (expFilter === "plenary" && !r.plenary) return false;
+        if (expFilter === "sub" && r.status !== "sub") return false;
+        if (expFilter === "edit" && r.status !== "edit") return false;
+        if (expFilter === "unsp" && r.status !== "unsp") return false;
+        if (expFilter === "no" && r.status !== "no" && r.status !== "expno") return false;
+        if (expProvider !== "ALL" && !r.provs.includes(expProvider)) return false;
+        if (q) {
+          const hay = (r.id + " " + r.title + " " + r.authors + " " + r.models.join(" ") + " " + r.quote).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const shown = filtered.slice(0, expLimit);
+      document.getElementById("exp-count").textContent = `Showing ${shown.length} of ${filtered.length} matching preprints`;
+
+      const list = document.getElementById("paper-list");
+      if (!shown.length) {
+        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No preprints match your current filters.</div>`;
+      } else {
+        list.innerHTML = shown.map(r => {
+          const st = STATUS_META[r.status] || STATUS_META.no;
+          const chips = [
+            ...r.roles.map(x => ROLE_NAMES[x] || x),
+            ...r.models.slice(0, 4)
+          ];
+          const detailText = r.quote || r.reason;
+          return `
+            <article class="paper-card">
+              <div class="paper-top">
+                <div class="paper-badges">
+                  <span class="badge"><span class="dot" style="background:${st.color};width:8px;height:8px;border-radius:99px;"></span>${st.label}</span>
+                  ${r.plenary ? `<span class="badge badge-plenary">Plenary</span>` : ""}
+                </div>
+                <a class="mono" style="font-size:12.5px;font-weight:600;" href="https://arxiv.org/abs/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">arXiv:${escHtml(r.id)} ↗</a>
+              </div>
+              <div class="paper-title">${escHtml(r.title)}</div>
+              <div class="paper-authors">${escHtml(r.authors)}</div>
+              ${chips.length ? `<div class="chip-row">${chips.map(c => `<span class="chip">${escHtml(c)}</span>`).join("")}</div>` : ""}
+              ${detailText ? `
+                <details class="quote-details">
+                  <summary>${r.quote ? "Read verbatim AI statement" : "Audit note"}</summary>
+                  <div class="quote-box">${escHtml(detailText)}</div>
+                </details>
+              ` : ""}
+            </article>
+          `;
+        }).join("");
+      }
+
+      const moreWrap = document.getElementById("load-more-wrap");
+      const moreBtn = document.getElementById("load-more-btn");
+      if (filtered.length > shown.length) {
+        moreWrap.style.display = "flex";
+        moreBtn.textContent = `Show ${Math.min(30, filtered.length - shown.length)} more (${filtered.length - shown.length} remaining)`;
+      } else {
+        moreWrap.style.display = "none";
+      }
+    }
+
+    document.querySelectorAll("#exp-pills button").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#exp-pills button").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        expFilter = b.dataset.ef;
+        expLimit = 20;
+        renderExplorer();
+      });
+    });
+    document.getElementById("q-provider").addEventListener("change", e => {
+      expProvider = e.target.value;
+      expLimit = 20;
+      renderExplorer();
+    });
+    document.getElementById("q-search").addEventListener("input", e => {
+      expQuery = e.target.value;
+      expLimit = 20;
+      renderExplorer();
+    });
+    document.getElementById("load-more-btn").addEventListener("click", () => {
+      expLimit += 30;
+      renderExplorer();
+    });
+
+    // Initial renders
+    renderTemporal();
+    renderDonut(UNITS[0]);
+    renderProviders();
+    renderBarList("model-list", MODELS, 80, 174);
+    renderRoles();
+
+    fetch("data.json")
+      .then(r => r.json())
+      .then(d => { ALL_RECORDS = d.records || []; renderExplorer(); })
+      .catch(() => {
+        document.getElementById("exp-count").textContent = "Could not load data.json (open via HTTP / GitHub Pages).";
+      });
+  </script>
+</body>
+</html>
