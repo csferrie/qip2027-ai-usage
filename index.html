@@ -4,54 +4,45 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>QIP 2027 — Disclosed AI Usage Across Accepted Papers</title>
-  <meta name="description" content="Full-text and LaTeX-source audit of publicly disclosed AI usage across all 224 accepted papers (185 talks, 261 arXiv preprints) at QIP 2027: 71.4% of papers and 95.7% of October 2026 preprints." />
+  <meta name="description" content="Editorial audit of publicly disclosed AI usage across all 224 accepted papers (185 talks, 261 arXiv preprints) at QIP 2027." />
   <meta property="og:title" content="QIP 2027 — Disclosed AI Usage Across Accepted Papers" />
-  <meta property="og:description" content="71.4% of QIP 2027 accepted papers (160/224) and 95.7% of October 2026 preprints publicly disclosed AI usage. Explore the monthly surge, models, roles, and full 261-preprint audit." />
+  <meta property="og:description" content="71.4% of QIP 2027 accepted papers (160/224) and 95.7% of October 2026 preprints publicly disclosed AI usage." />
   <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --card-2: #f1f5f9;
-      --border: #e2e8f0;
-      --border-soft: #edf2f7;
-      --ink: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --link: #2563eb;
-      --pill-bg: #f1f5f9;
-      --pill-active-bg: #0f172a;
-      --pill-active-ink: #ffffff;
-      --c1: #2563eb;
-      --c2: #e11d48;
-      --c3: #d97706;
-      --c4: #7c3aed;
-      --c5: #059669;
-      --c-none: #cbd5e1;
-      --c-warn: #d97706;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --paper: #f5f0e6;
+      --paper-2: #ebe4d5;
+      --paper-3: #fcfaf5;
+      --ink: #171614;
+      --ink-2: #4f4a42;
+      --ink-3: #787166;
+      --rule: #cfc6b6;
+      --rule-heavy: #171614;
+      --vermilion: #bf3b22;
+      --prussian: #1d4e63;
+      --ochre: #9c6a12;
+      --pine: #255c42;
+      --stone: #c7bfb0;
+      --hatch: #b4ab9a;
     }
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #1e293b;
-      --border: #243045;
-      --border-soft: #1b2538;
-      --ink: #f1f5f9;
-      --muted: #94a3b8;
-      --subtle: #64748b;
-      --link: #60a5fa;
-      --pill-bg: #1e293b;
-      --pill-active-bg: #3b82f6;
-      --pill-active-ink: #ffffff;
-      --c1: #3b82f6;
-      --c2: #fb7185;
-      --c3: #f59e0b;
-      --c4: #a78bfa;
-      --c5: #34d399;
-      --c-none: #334155;
-      --c-warn: #fbbf24;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    [data-theme="chalk"] {
+      --paper: #161614;
+      --paper-2: #21201d;
+      --paper-3: #1c1b18;
+      --ink: #ece5d8;
+      --ink-2: #b5ad9e;
+      --ink-3: #857e72;
+      --rule: #38352f;
+      --rule-heavy: #ece5d8;
+      --vermilion: #e45d42;
+      --prussian: #67acc7;
+      --ochre: #d8a23d;
+      --pine: #60b08a;
+      --stone: #4a463f;
+      --hatch: #5a554c;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -59,764 +50,874 @@
     body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      font-size: 14px;
+      font-family: "Newsreader", Georgia, "Times New Roman", serif;
+      font-size: 16px;
       line-height: 1.5;
       overflow-x: clip;
     }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--vermilion);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { color: var(--vermilion); }
+
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
     .num { font-variant-numeric: tabular-nums; }
 
-    .container {
+    .sheet {
       width: 100%;
-      max-width: 1040px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
+      padding: 14px 16px 56px;
     }
-    @media (min-width: 640px) {
-      .container { padding: 28px 24px 56px; }
+    @media (min-width: 680px) {
+      .sheet { padding: 28px 28px 72px; }
     }
 
-    /* Header */
-    .site-header {
+    /* Broadsheet Folio Bar */
+    .folio {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
+      gap: 6px 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--rule-heavy);
       font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--c1);
-      margin-bottom: 4px;
+      text-transform: uppercase;
+      color: var(--ink-2);
     }
+    .folio-rule-2 {
+      height: 2px;
+      border-bottom: 1px solid var(--rule-heavy);
+      margin-bottom: 18px;
+    }
+    .folio-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .folio-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+    }
+    .folio-btn:hover { color: var(--vermilion); text-decoration-color: var(--vermilion); }
+
+    /* Masthead */
+    .masthead { padding-bottom: 18px; }
     h1 {
-      margin: 0;
-      font-size: 22px;
-      line-height: 1.2;
+      margin: 0 0 10px;
+      font-size: 31px;
+      line-height: 1.08;
+      font-weight: 600;
       letter-spacing: -0.02em;
     }
     @media (min-width: 640px) {
-      h1 { font-size: 28px; }
+      h1 { font-size: 42px; }
     }
-    .subtitle {
-      margin: 6px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      appearance: none;
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      height: 36px;
-      padding: 0 11px;
-      font-size: 13px;
+    h1 em {
+      font-style: italic;
+      color: var(--vermilion);
       font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      text-decoration: none;
     }
-    .icon-btn:hover { border-color: var(--muted); text-decoration: none; }
+    .lede {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      max-width: 64ch;
+    }
 
-    /* KPI Strip */
-    .kpi-grid {
+    /* Typographic Figure Strip (replaces 4-box SaaS KPI grid) */
+    .ticker {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      border-top: 1px solid var(--rule-heavy);
+      border-bottom: 1px solid var(--rule-heavy);
+      margin: 18px 0 30px;
     }
-    @media (min-width: 768px) {
-      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    @media (min-width: 620px) {
+      .ticker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      box-shadow: var(--shadow);
+    .tick {
+      padding: 12px 10px 12px 0;
+      border-bottom: 1px solid var(--rule);
       min-width: 0;
     }
-    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .kpi-value { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 4px 0 2px; }
-    @media (min-width: 640px) { .kpi-value { font-size: 30px; } }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .tick:nth-child(even) {
+      padding-left: 12px;
+      border-left: 1px solid var(--rule);
+    }
+    .tick:nth-child(3), .tick:nth-child(4) { border-bottom: none; }
+    @media (min-width: 620px) {
+      .tick {
+        padding: 12px 14px;
+        border-bottom: none;
+        border-left: 1px solid var(--rule);
+      }
+      .tick:first-child { padding-left: 0; border-left: none; }
+    }
+    .tick-k {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 2px;
+    }
+    .tick-v {
+      font-size: 27px;
+      line-height: 1.1;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .tick-v.accent { color: var(--vermilion); }
+    .tick-s {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
 
-    /* Cards & Layout */
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+    /* Editorial Figure Sections */
+    .fig-section {
+      padding-top: 18px;
+      margin-bottom: 34px;
+      border-top: 2px solid var(--rule-heavy);
     }
-    @media (min-width: 860px) {
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
-    @media (min-width: 640px) { .card { padding: 20px; } }
-    .card-head {
+    .fig-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-start;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px 16px;
+      margin-bottom: 6px;
+    }
+    .fig-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-right: 8px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.22;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 640px) {
+      h2 { font-size: 24px; }
+    }
+    .fig-note {
+      margin: 4px 0 14px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+
+    /* Editorial Underlined Tabs (no bubbly SaaS pills) */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      border-bottom: 1px solid var(--rule);
       margin-bottom: 12px;
     }
-    .card h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .card-desc {
-      margin: 3px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Segmented Pills */
-    .pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .pills-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      max-width: 100%;
-      padding-bottom: 2px;
-    }
-    .pills-scroll::-webkit-scrollbar { display: none; }
-    .pill {
+    .ed-tab {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 6px 0 7px;
+      margin-bottom: -1px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-3);
       cursor: pointer;
       white-space: nowrap;
-      line-height: 1.2;
-      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
     }
-    .pill[aria-pressed="true"] {
-      background: var(--pill-active-bg);
-      color: var(--pill-active-ink);
-      border-color: var(--pill-active-bg);
+    .ed-tab[aria-pressed="true"] {
+      color: var(--ink);
+      border-bottom-color: var(--vermilion);
+      font-weight: 600;
     }
-    .pill:hover:not([aria-pressed="true"]) { color: var(--ink); border-color: var(--muted); }
+    .ed-tab:hover:not([aria-pressed="true"]) { color: var(--ink); }
 
-    /* Legend */
-    .legend {
+    /* Key / Legend */
+    .key-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
-      font-size: 12px;
-      color: var(--muted);
+      gap: 6px 14px;
+      font-size: 11.5px;
+      color: var(--ink-2);
       margin-bottom: 10px;
     }
-    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
-    .line-sw { width: 14px; height: 3px; border-radius: 2px; flex-shrink: 0; display: inline-block; }
+    .key-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; display: inline-block; flex-shrink: 0; }
+    .swatch-hatch {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--stone),
+        var(--stone) 2px,
+        var(--paper) 2px,
+        var(--paper) 4px
+      );
+      border: 1px solid var(--hatch);
+    }
+    .swatch-line { width: 14px; height: 2.5px; display: inline-block; flex-shrink: 0; }
 
-    /* Tap-friendly inspection bar below chart */
-    .inspector {
+    /* Ruled Readout Band */
+    .readout {
       margin-top: 10px;
       padding: 10px 12px;
-      background: var(--card-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
+      background: var(--paper-2);
+      border-left: 3px solid var(--vermilion);
       font-size: 12.5px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 6px 14px;
     }
-    .inspector-title { font-weight: 700; color: var(--ink); }
-    .inspector-metrics { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); }
-    .inspector-metrics strong { color: var(--ink); }
+    .readout-title { font-weight: 600; color: var(--ink); }
+    .readout-vals { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--ink-2); }
+    .readout-vals strong { color: var(--ink); font-weight: 600; }
 
-    /* Responsive Label-Above-Bar Rows (zero overflow at 320px!) */
-    .bar-list { display: flex; flex-direction: column; gap: 11px; }
-    .bar-row { display: flex; flex-direction: column; gap: 4px; }
-    .bar-row-top {
+    /* FIG 2: Proportional Ink Strips (replaces donut) */
+    .strip-list { display: flex; flex-direction: column; gap: 14px; }
+    .strip-row {
+      padding: 8px 10px;
+      margin: 0 -10px;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: background 120ms ease;
+    }
+    .strip-row.active {
+      background: var(--paper-2);
+      border-left-color: var(--vermilion);
+    }
+    .strip-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
+      margin-bottom: 5px;
     }
-    .bar-label { color: var(--ink); font-weight: 500; min-width: 0; }
-    .bar-val { color: var(--muted); font-weight: 600; white-space: nowrap; flex-shrink: 0; font-size: 12.5px; }
-    .bar-val strong { color: var(--ink); }
-    .bar-track {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: var(--card-2);
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 260ms ease;
-    }
-
-    /* Segmented Proportional Bar */
-    .seg-bar {
+    .strip-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .strip-name small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+    .strip-pct { font-size: 13px; font-weight: 600; color: var(--vermilion); white-space: nowrap; }
+    .strip-bar {
       display: flex;
       width: 100%;
-      height: 22px;
-      border-radius: 8px;
-      overflow: hidden;
-      gap: 2px;
-      background: var(--card-2);
+      height: 14px;
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
     }
-    .seg-piece {
-      height: 100%;
-      cursor: pointer;
-      transition: opacity 140ms ease, transform 140ms ease;
+    .strip-seg { height: 100%; }
+    .strip-seg-no {
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--paper),
+        var(--paper) 3px,
+        var(--rule) 3px,
+        var(--rule) 4.5px
+      );
     }
-    .seg-piece:hover, .seg-piece.active { opacity: 0.82; }
-
-    /* Donut Layout */
-    .donut-layout {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-    @media (min-width: 520px) {
-      .donut-layout {
-        flex-direction: row;
-        align-items: center;
-        gap: 20px;
-      }
-    }
-    .donut-stats {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-    }
-    .stat-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .stat-note {
-      margin-top: 6px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-soft);
+    .strip-sub {
+      margin-top: 5px;
       font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Explorer Controls & Mobile Cards */
-    .explorer-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .search-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    @media (min-width: 600px) {
-      .search-row { flex-direction: row; }
-    }
-    .search-input, .select-input {
-      width: 100%;
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 14px;
-      outline: none;
-    }
-    .search-input:focus, .select-input:focus { border-color: var(--c1); }
-    @media (min-width: 600px) {
-      .select-input { width: 210px; flex-shrink: 0; }
-    }
-    .explorer-meta {
+      color: var(--ink-2);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      gap: 2px 12px;
+    }
+
+    /* FIG 3 & 4: Cleveland Dot-and-Rule Ledger */
+    .ledger {
+      border-top: 1px solid var(--rule);
+    }
+    .ledger-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger-top {
+      display: flex;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .ledger-label {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .ledger-num {
       font-size: 12.5px;
-      color: var(--muted);
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ledger-num strong { color: var(--ink); font-weight: 600; }
+    .stem-track {
+      position: relative;
+      height: 12px;
+      display: flex;
+      align-items: center;
+    }
+    .stem-rail {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: var(--rule);
+    }
+    .stem-line {
+      position: relative;
+      height: 3px;
+      z-index: 1;
+    }
+    .stem-dot {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      margin-left: -4px;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    /* Pull Quote Callout */
+    .pullquote {
+      margin: 12px 0 18px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--rule-heavy);
+      border-bottom: 1px solid var(--rule-heavy);
+      background: var(--paper-3);
+      font-size: 16.5px;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .pullquote strong { font-style: normal; color: var(--vermilion); font-weight: 600; }
+
+    /* Provider Split Grid */
+    .prov-strip {
+      display: flex;
+      width: 100%;
+      height: 18px;
+      border: 1px solid var(--rule-heavy);
       margin-bottom: 10px;
     }
+    .prov-slice { height: 100%; cursor: pointer; border-right: 1px solid var(--paper); }
+    .prov-slice:last-child { border-right: none; }
+    .prov-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .prov-table td {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+    .prov-table tr:last-child td { border-bottom: none; }
+    .prov-table td.r { text-align: right; white-space: nowrap; }
 
-    .paper-list {
+    /* Appendix: Annotated Bibliography Explorer */
+    .filter-bar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .paper-card {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 12px 13px;
+    @media (min-width: 580px) {
+      .filter-bar { flex-direction: row; }
+    }
+    .ed-input, .ed-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--rule-heavy);
+      border-radius: 0;
+      background: var(--paper-3);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .ed-input:focus, .ed-select:focus { border-color: var(--vermilion); }
+    @media (min-width: 580px) {
+      .ed-select { width: 205px; flex-shrink: 0; }
+    }
+    .count-line {
       display: flex;
-      flex-direction: column;
-      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-heavy);
     }
-    .paper-top {
+
+    .bib-list { display: flex; flex-direction: column; }
+    .bib-entry {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .bib-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-    }
-    .paper-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 999px;
+      gap: 4px 10px;
+      margin-bottom: 4px;
       font-size: 11.5px;
+    }
+    .stamp {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 10.5px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
     }
-    .badge-plenary {
-      border-color: var(--c4);
-      color: var(--c4);
-    }
-    .paper-title {
-      font-size: 14px;
-      font-weight: 650;
-      line-height: 1.35;
+    .stamp-sub { color: var(--vermilion); }
+    .stamp-edit { color: var(--ochre); }
+    .stamp-unsp { color: var(--prussian); }
+    .stamp-expno { color: var(--pine); }
+    .stamp-no { color: var(--ink-3); border-color: var(--rule); }
+    .stamp-plenary {
+      margin-left: 5px;
       color: var(--ink);
+      background: var(--paper-2);
+      border-color: var(--ink);
+    }
+
+    .bib-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 2px;
       word-break: break-word;
     }
-    .paper-authors {
-      font-size: 12px;
-      color: var(--muted);
+    .bib-authors {
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-2);
       line-height: 1.35;
     }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .chip {
+    .bib-tags {
+      margin-top: 5px;
       font-size: 11.5px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--card-2);
-      color: var(--muted);
+      color: var(--ink-3);
+      line-height: 1.4;
     }
-    .quote-details {
-      margin-top: 2px;
-      font-size: 12.5px;
+    .bib-quote {
+      margin-top: 6px;
+      font-size: 13px;
     }
-    .quote-details summary {
+    .bib-quote summary {
       cursor: pointer;
-      color: var(--link);
-      font-weight: 500;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      color: var(--vermilion);
       user-select: none;
     }
-    .quote-box {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-left: 3px solid var(--c1);
-      background: var(--card);
-      border-radius: 0 8px 8px 0;
-      color: var(--muted);
-      font-size: 12.5px;
+    .bib-quote blockquote {
+      margin: 6px 0 2px;
+      padding: 8px 12px;
+      border-left: 2px solid var(--rule-heavy);
+      background: var(--paper-2);
+      font-size: 14px;
       line-height: 1.45;
+      color: var(--ink);
       word-break: break-word;
     }
-    .load-more-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 14px;
+
+    .more-wrap {
+      padding-top: 16px;
+      text-align: center;
     }
-    .load-more-btn {
+    .more-btn {
       appearance: none;
-      background: var(--card-2);
+      background: var(--paper-3);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-size: 13px;
+      border: 1px solid var(--rule-heavy);
+      border-radius: 0;
+      padding: 9px 18px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .load-more-btn:hover { border-color: var(--muted); }
+    .more-btn:hover { background: var(--ink); color: var(--paper); }
 
-    footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Colophon Footer */
+    .colophon {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 2px solid var(--rule-heavy);
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
     }
-    svg text { font-family: inherit; }
+    .colophon p { margin: 0 0 10px; }
+    .colophon p:last-child { margin-bottom: 0; }
+
     .svg-col { cursor: pointer; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="site-header">
-      <div>
-        <div class="eyebrow">QIP 2027 · Full-Text &amp; LaTeX Source Audit</div>
-        <h1>How Many QIP 2027 Papers Used AI?</h1>
-        <p class="subtitle">
-          185 talks · 224 accepted papers · 261 arXiv preprints ·
-          <a href="https://qipconference.org/2027/accepted-papers/" target="_blank" rel="noopener">Official list</a>
-        </p>
+  <div class="sheet">
+    <!-- Folio Bar -->
+    <div class="folio mono">
+      <span>QIP 2027 · Empirical Audit</span>
+      <div class="folio-actions">
+        <a href="qip2027_audit_table.csv" download>CSV</a>
+        <a href="https://qipconference.org/2027/accepted-papers/" target="_blank" rel="noopener">Source</a>
+        <button id="theme-btn" class="folio-btn" type="button">Chalkboard</button>
       </div>
-      <div class="header-actions">
-        <a class="icon-btn" href="qip2027_audit_table.csv" download title="Download full 261-preprint CSV">↓ CSV</a>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">🌙</button>
-      </div>
+    </div>
+    <div class="folio-rule-2"></div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <h1><em>71.4%</em> of QIP 2027 accepted papers publicly disclosed using AI</h1>
+      <p class="lede">
+        A full-text and raw LaTeX-source audit of all 185 accepted talks (224 paper entries, 261 unique arXiv preprints). Adoption jumped abruptly in July 2026 and reached 95.7% among October preprints.
+      </p>
     </header>
 
-    <!-- KPI Cards -->
-    <section class="kpi-grid" aria-label="Headline statistics">
-      <div class="kpi">
-        <div class="kpi-label">Accepted Papers</div>
-        <div class="kpi-value num" style="color:var(--c1)">71.4%</div>
-        <div class="kpi-sub num">160 / 224 · 152 substantive</div>
+    <!-- Editorial Figure Strip -->
+    <section class="ticker" aria-label="Headline figures">
+      <div class="tick">
+        <div class="tick-k mono">Accepted Papers</div>
+        <div class="tick-v accent mono">71.4%</div>
+        <div class="tick-s mono">160 / 224 · 152 subst.</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Accepted Talks</div>
-        <div class="kpi-value num" style="color:var(--c2)">70.8%</div>
-        <div class="kpi-sub num">131 / 185 · 127 substantive</div>
+      <div class="tick">
+        <div class="tick-k mono">Accepted Talks</div>
+        <div class="tick-v mono">70.8%</div>
+        <div class="tick-s mono">131 / 185 · 127 subst.</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">arXiv Preprints</div>
-        <div class="kpi-value num" style="color:var(--c3)">66.7%</div>
-        <div class="kpi-sub num">174 / 261 · 165 substantive</div>
+      <div class="tick">
+        <div class="tick-k mono">arXiv Preprints</div>
+        <div class="tick-v mono">66.7%</div>
+        <div class="tick-s mono">174 / 261 · exact 2/3</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Oct 2026 Peak</div>
-        <div class="kpi-value num" style="color:var(--c4)">95.7%</div>
-        <div class="kpi-sub num">44 / 46 · 41 substantive</div>
+      <div class="tick">
+        <div class="tick-k mono">Oct '26 Peak</div>
+        <div class="tick-v accent mono">95.7%</div>
+        <div class="tick-s mono">44 / 46 · 41 subst.</div>
       </div>
     </section>
 
-    <main class="stack">
-      <!-- Panel 1: Monthly Surge & Model Wave -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2>Adoption Surge Across 2025–2026</h2>
-            <p class="card-desc" id="temp-desc">Tap or hover any month · By initial arXiv ID month (N = 261 preprints)</p>
-          </div>
-          <div class="pills">
-            <button class="pill" aria-pressed="true" data-temp="adoption">Adoption Surge</button>
-            <button class="pill" aria-pressed="false" data-temp="wave">Model Wave</button>
-          </div>
+    <main>
+      <!-- FIG 1: Monthly Surge & Model Wave -->
+      <section class="fig-section">
+        <div class="fig-head">
+          <h2><span class="fig-kicker mono">Fig. 1</span>The July 2026 Inflection</h2>
         </div>
-        <div class="legend" id="temp-legend"></div>
-        <div id="temp-chart" style="width:100%;"></div>
-        <div class="inspector" id="temp-inspector" aria-live="polite"></div>
+        <p class="fig-note" id="f1-note">
+          Preprint volume by initial arXiv submission month (bars) overlaid with the share disclosing AI usage (line). Tap or hover any month to inspect exact counts.
+        </p>
+        <div class="tab-row">
+          <button class="ed-tab" aria-pressed="true" data-f1="adoption">Adoption Surge</button>
+          <button class="ed-tab" aria-pressed="false" data-f1="wave">Model Generation Wave</button>
+        </div>
+        <div class="key-row mono" id="f1-key"></div>
+        <div id="f1-chart" style="width:100%;"></div>
+        <div class="readout mono" id="f1-readout" aria-live="polite"></div>
       </section>
 
-      <!-- Row 2: Unit Breakdown + Providers/Models -->
-      <div class="grid-2">
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2>Breakdown by Unit</h2>
-              <p class="card-desc">Substantive research AI vs. writing-only vs. no disclosure</p>
-            </div>
-          </div>
-          <div class="pills" id="unit-pills" style="margin-bottom:14px;"></div>
-          <div class="donut-layout">
-            <div id="donut-svg"></div>
-            <div class="donut-stats" id="donut-stats"></div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2>Providers &amp; Named Models</h2>
-              <p class="card-desc">100% of provider-naming preprints (139/139) included OpenAI</p>
-            </div>
-          </div>
-          <div style="margin-bottom:14px;">
-            <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;">Provider Combinations (N = 174, tap a slice)</div>
-            <div class="seg-bar" id="prov-bar"></div>
-            <div class="inspector" id="prov-inspector" style="margin-top:8px;"></div>
-          </div>
-          <div style="padding-top:12px;border-top:1px solid var(--border-soft);">
-            <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;">Specific Model Families Cited (multi-label, out of 174)</div>
-            <div class="bar-list" id="model-list"></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Row 3: Roles -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2>How Authors Used AI</h2>
-            <p class="card-desc">Across the 174 AI-disclosing arXiv preprints (multi-label)</p>
-          </div>
-          <div class="pills">
-            <button class="pill" aria-pressed="true" data-roleview="single">By Role</button>
-            <button class="pill" aria-pressed="false" data-roleview="combo">Top Stacks</button>
-          </div>
+      <!-- FIG 2: Proportional Ink Strips Across Units -->
+      <section class="fig-section">
+        <div class="fig-head">
+          <h2><span class="fig-kicker mono">Fig. 2</span>Rate Across Papers, Talks &amp; Preprints</h2>
         </div>
-        <div class="bar-list" id="role-list"></div>
+        <p class="fig-note">
+          Because 31 accepted entries link to multiple preprints—often pairing an earlier non-AI paper with a late-2026 AI-assisted follow-up—the paper-level rate exceeds the preprint-level rate. Tap any row for strict definitions.
+        </p>
+        <div class="key-row mono">
+          <span class="key-item"><span class="swatch" style="background:var(--vermilion)"></span>Substantive AI</span>
+          <span class="key-item"><span class="swatch" style="background:var(--ochre)"></span>Writing / Lit only</span>
+          <span class="key-item"><span class="swatch" style="background:var(--prussian)"></span>Unspecified role</span>
+          <span class="key-item"><span class="swatch swatch-hatch"></span>No AI disclosed</span>
+        </div>
+        <div class="strip-list" id="f2-strips"></div>
+        <div class="readout mono" id="f2-readout" aria-live="polite"></div>
       </section>
 
-      <!-- Section 4: Full 261-Preprint Interactive Explorer -->
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <h2>Explore All 261 arXiv Preprints</h2>
-            <p class="card-desc">Search titles, authors, models, or tap any paper to read its verbatim AI statement</p>
-          </div>
+      <!-- FIG 3: Cleveland Dot-and-Rule Plot for AI Roles -->
+      <section class="fig-section">
+        <div class="fig-head">
+          <h2><span class="fig-kicker mono">Fig. 3</span>What Authors Used AI For</h2>
         </div>
-        <div class="explorer-controls">
-          <div class="search-row">
-            <input id="q-search" class="search-input" type="search" placeholder="Search title, author, arXiv ID, model…" autocomplete="off" />
-            <select id="q-provider" class="select-input" aria-label="Filter by provider">
-              <option value="ALL">All providers</option>
-              <option value="OpenAI">OpenAI (ChatGPT / GPT / Codex)</option>
-              <option value="Anthropic">Anthropic (Claude / Opus / Fable)</option>
-              <option value="Google">Google (Gemini / DeepMind)</option>
-              <option value="Unspecified">Unspecified AI / LLM</option>
-            </select>
-          </div>
-          <div class="pills" id="exp-pills">
-            <button class="pill" aria-pressed="true" data-ef="all">All (261)</button>
-            <button class="pill" aria-pressed="false" data-ef="plenary">Plenary (22)</button>
-            <button class="pill" aria-pressed="false" data-ef="sub">Substantive AI (165)</button>
-            <button class="pill" aria-pressed="false" data-ef="edit">Writing Only (7)</button>
-            <button class="pill" aria-pressed="false" data-ef="unsp">Unspecified Role (2)</button>
-            <button class="pill" aria-pressed="false" data-ef="no">No AI Disclosed (87)</button>
-          </div>
+        <p class="fig-note">
+          Over nine in ten AI-disclosing preprints used AI substantively for proofs, mathematical arguments, or verification—far beyond copy-editing.
+        </p>
+        <div class="tab-row">
+          <button class="ed-tab" aria-pressed="true" data-f3="single">Individual Roles (multi-label)</button>
+          <button class="ed-tab" aria-pressed="false" data-f3="combo">Most Common Workflows</button>
         </div>
-        <div class="explorer-meta">
-          <span id="exp-count" class="num">Loading 261 preprints…</span>
-          <a href="qip2027_audit_table.csv" download>Download full CSV</a>
+        <div class="ledger" id="f3-ledger"></div>
+      </section>
+
+      <!-- FIG 4: Providers & Models -->
+      <section class="fig-section">
+        <div class="fig-head">
+          <h2><span class="fig-kicker mono">Fig. 4</span>Providers &amp; 2026 Model Generations</h2>
         </div>
-        <div class="paper-list" id="paper-list"></div>
-        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
-          <button class="load-more-btn" id="load-more-btn" type="button">Show more papers</button>
+        <div class="pullquote">
+          Every single preprint that named a specific provider (<strong>139 of 139</strong>) included OpenAI. All 40 Claude-using preprints and all 8 Google-using preprints also used OpenAI models.
+        </div>
+        <div class="prov-strip" id="f4-strip" aria-label="Provider combinations across 174 AI preprints"></div>
+        <table class="prov-table" id="f4-table"></table>
+
+        <p class="fig-note" style="margin-top:16px;margin-bottom:8px;">
+          <strong>Named model families</strong> across the 174 AI-disclosing preprints (papers often cited multiple models):
+        </p>
+        <div class="ledger" id="f4-models"></div>
+      </section>
+
+      <!-- APPENDIX: Annotated Bibliography Index -->
+      <section class="fig-section">
+        <div class="fig-head">
+          <h2><span class="fig-kicker mono">Appendix</span>Index of All 261 arXiv Preprints</h2>
+        </div>
+        <p class="fig-note">
+          Filter by track, disclosure tier, or provider, or search titles, authors, models, and verbatim AI statements.
+        </p>
+        <div class="filter-bar">
+          <input id="q-search" class="ed-input" type="search" placeholder="Filter title, author, arXiv ID, model…" autocomplete="off" />
+          <select id="q-prov" class="ed-select" aria-label="Filter by provider">
+            <option value="ALL">All providers</option>
+            <option value="OpenAI">OpenAI</option>
+            <option value="Anthropic">Anthropic (Claude)</option>
+            <option value="Google">Google (Gemini/DM)</option>
+            <option value="Unspecified">Unspecified AI/LLM</option>
+          </select>
+        </div>
+        <div class="tab-row" id="exp-tabs">
+          <button class="ed-tab" aria-pressed="true" data-ef="all">All (261)</button>
+          <button class="ed-tab" aria-pressed="false" data-ef="plenary">Plenary (22)</button>
+          <button class="ed-tab" aria-pressed="false" data-ef="sub">Substantive (165)</button>
+          <button class="ed-tab" aria-pressed="false" data-ef="edit">Writing Only (7)</button>
+          <button class="ed-tab" aria-pressed="false" data-ef="unsp">Unspec. (2)</button>
+          <button class="ed-tab" aria-pressed="false" data-ef="no">No Disclosure (87)</button>
+        </div>
+        <div class="count-line mono">
+          <span id="exp-count">Loading index…</span>
+          <a href="qip2027_audit_table.csv" download>Download full CSV ↓</a>
+        </div>
+        <div class="bib-list" id="bib-list"></div>
+        <div class="more-wrap" id="more-wrap" style="display:none;">
+          <button id="more-btn" class="more-btn" type="button">Load more entries</button>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div>
-        <strong>Caveat &amp; policy context:</strong> QIP 2027 required a private HotCRP generative-AI contribution field (not published) and <em>encouraged</em> public disclosure on arXiv for substantive AI use, exempting minor copy-editing. These figures therefore measure <strong>publicly disclosed AI usage</strong> and represent a lower bound.
-      </div>
-      <div>
-        <strong>Audit verification:</strong> All 261 linked arXiv preprints were downloaded in full (257 HTML5 + 4 LaTeX source), individually checked to filter false positives (e.g., <em>Google Quantum AI</em>, <em>MIT-IBM Watson AI Lab</em>, <em>Generalized Probabilistic Theories</em> ["GPT"], and citations to prior work), and all 87 non-AI preprints were cross-checked directly against raw arXiv LaTeX/PDF sources and arXiv comments.
-      </div>
+    <footer class="colophon">
+      <p>
+        <strong>Scope &amp; lower-bound caveat.</strong> QIP 2027 collected a private generative-AI field in HotCRP (not publicly released) and <em>encouraged</em> public arXiv statements for substantive AI use, exempting minor copy-editing. These figures therefore measure publicly disclosed AI usage and represent a lower bound. Two preprints (<code>2508.14979</code> and <code>2610.03694</code>) explicitly stated no substantive AI was used; one non-disclosing paper (<code>2506.19188</code>) contained an unpublished <code>% after CHatgpt</code> TeX comment and is excluded from the AI counts.
+      </p>
+      <p>
+        <strong>Verification.</strong> All 261 arXiv preprints were downloaded in full (257 HTML5 + 4 LaTeX source) and individually audited to exclude false positives (<em>Google Quantum AI</em>, <em>MIT-IBM Watson AI Lab</em>, <em>NSF AI Institute</em>, <em>Generalized Probabilistic Theories</em> ["GPT"], and citations to prior work). All 87 non-AI preprints were additionally checked directly against raw arXiv <code>e-print</code> LaTeX/PDF sources and arXiv comments—catching two papers (<code>2608.28573</code>, <code>2610.03705</code>) whose HTML5 renders had truncated before their AI disclosure sections.
+      </p>
     </footer>
   </div>
 
   <script>
-    // Theme initialization
+    // Theme toggle (Paper default, Chalkboard inverted)
     const root = document.documentElement;
-    const themeBtn = document.getElementById("theme-toggle");
+    const themeBtn = document.getElementById("theme-btn");
     function setTheme(t) {
-      root.setAttribute("data-theme", t);
-      themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
-      try { localStorage.setItem("qip2027-theme", t); } catch (_) {}
+      if (t === "chalk") {
+        root.setAttribute("data-theme", "chalk");
+        themeBtn.textContent = "Paper";
+      } else {
+        root.removeAttribute("data-theme");
+        themeBtn.textContent = "Chalkboard";
+      }
+      try { localStorage.setItem("qip2027-ed-theme", t); } catch (_) {}
+      renderFig1();
     }
-    const savedTheme = (() => { try { return localStorage.getItem("qip2027-theme"); } catch (_) { return null; } })();
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setTheme(savedTheme || (prefersDark ? "dark" : "light"));
-    themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+    const saved = (() => { try { return localStorage.getItem("qip2027-ed-theme"); } catch (_) { return null; } })();
+    if (saved === "chalk") {
+      root.setAttribute("data-theme", "chalk");
+      themeBtn.textContent = "Paper";
+    }
+    themeBtn.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "chalk" ? "paper" : "chalk");
+    });
 
-    // Verified datasets
     const MONTHLY = [
-      { label: "≤Dec '25", short: "≤25", total: 14, yes: 2,  sub: 2,  other: 0, no: 12, pct: 14.3, subPct: 14.3, gpt55: 1, sol56: 1, astra6: 1, claude: 0, google: 0, unspModel: 1 },
-      { label: "Jan '26",  short: "J",   total: 5,  yes: 1,  sub: 0,  other: 1, no: 4,  pct: 20.0, subPct: 0.0,  gpt55: 0, sol56: 0, astra6: 0, claude: 0, google: 0, unspModel: 0 },
-      { label: "Feb '26",  short: "F",   total: 8,  yes: 1,  sub: 1,  other: 0, no: 7,  pct: 12.5, subPct: 12.5, gpt55: 0, sol56: 1, astra6: 0, claude: 0, google: 0, unspModel: 0 },
-      { label: "Mar '26",  short: "M",   total: 11, yes: 2,  sub: 2,  other: 0, no: 9,  pct: 18.2, subPct: 18.2, gpt55: 1, sol56: 1, astra6: 0, claude: 0, google: 0, unspModel: 1 },
-      { label: "Apr '26",  short: "A",   total: 11, yes: 4,  sub: 4,  other: 0, no: 7,  pct: 36.4, subPct: 36.4, gpt55: 2, sol56: 0, astra6: 1, claude: 2, google: 1, unspModel: 0 },
-      { label: "May '26",  short: "M",   total: 16, yes: 6,  sub: 5,  other: 1, no: 10, pct: 37.5, subPct: 31.2, gpt55: 2, sol56: 1, astra6: 2, claude: 0, google: 0, unspModel: 1 },
-      { label: "Jun '26",  short: "J",   total: 15, yes: 3,  sub: 2,  other: 1, no: 12, pct: 20.0, subPct: 13.3, gpt55: 0, sol56: 1, astra6: 1, claude: 1, google: 0, unspModel: 1 },
-      { label: "Jul '26",  short: "J",   total: 28, yes: 18, sub: 18, other: 0, no: 10, pct: 64.3, subPct: 64.3, gpt55: 6, sol56: 8, astra6: 5, claude: 5, google: 0, unspModel: 4 },
-      { label: "Aug '26",  short: "A",   total: 22, yes: 19, sub: 17, other: 2, no: 3,  pct: 86.4, subPct: 77.3, gpt55: 5, sol56: 9, astra6: 2, claude: 5, google: 0, unspModel: 5 },
-      { label: "Sep '26",  short: "S",   total: 85, yes: 74, sub: 73, other: 1, no: 11, pct: 87.1, subPct: 85.9, gpt55: 11, sol56: 35, astra6: 31, claude: 18, google: 6, unspModel: 14 },
-      { label: "Oct '26",  short: "O",   total: 46, yes: 44, sub: 41, other: 3, no: 2,  pct: 95.7, subPct: 89.1, gpt55: 11, sol56: 19, astra6: 21, claude: 9, google: 1, unspModel: 8 }
+      { label: "≤Dec '25", short: "≤25", total: 14, yes: 2,  sub: 2,  other: 0, no: 12, pct: 14.3, subPct: 14.3, gpt55: 1, sol56: 1, astra6: 1, claude: 0, google: 0 },
+      { label: "Jan '26",  short: "J",   total: 5,  yes: 1,  sub: 0,  other: 1, no: 4,  pct: 20.0, subPct: 0.0,  gpt55: 0, sol56: 0, astra6: 0, claude: 0, google: 0 },
+      { label: "Feb '26",  short: "F",   total: 8,  yes: 1,  sub: 1,  other: 0, no: 7,  pct: 12.5, subPct: 12.5, gpt55: 0, sol56: 1, astra6: 0, claude: 0, google: 0 },
+      { label: "Mar '26",  short: "M",   total: 11, yes: 2,  sub: 2,  other: 0, no: 9,  pct: 18.2, subPct: 18.2, gpt55: 1, sol56: 1, astra6: 0, claude: 0, google: 0 },
+      { label: "Apr '26",  short: "A",   total: 11, yes: 4,  sub: 4,  other: 0, no: 7,  pct: 36.4, subPct: 36.4, gpt55: 2, sol56: 0, astra6: 1, claude: 2, google: 1 },
+      { label: "May '26",  short: "M",   total: 16, yes: 6,  sub: 5,  other: 1, no: 10, pct: 37.5, subPct: 31.2, gpt55: 2, sol56: 1, astra6: 2, claude: 0, google: 0 },
+      { label: "Jun '26",  short: "J",   total: 15, yes: 3,  sub: 2,  other: 1, no: 12, pct: 20.0, subPct: 13.3, gpt55: 0, sol56: 1, astra6: 1, claude: 1, google: 0 },
+      { label: "Jul '26",  short: "J",   total: 28, yes: 18, sub: 18, other: 0, no: 10, pct: 64.3, subPct: 64.3, gpt55: 6, sol56: 8, astra6: 5, claude: 5, google: 0 },
+      { label: "Aug '26",  short: "A",   total: 22, yes: 19, sub: 17, other: 2, no: 3,  pct: 86.4, subPct: 77.3, gpt55: 5, sol56: 9, astra6: 2, claude: 5, google: 0 },
+      { label: "Sep '26",  short: "S",   total: 85, yes: 74, sub: 73, other: 1, no: 11, pct: 87.1, subPct: 85.9, gpt55: 11, sol56: 35, astra6: 31, claude: 18, google: 6 },
+      { label: "Oct '26",  short: "O",   total: 46, yes: 44, sub: 41, other: 3, no: 2,  pct: 95.7, subPct: 89.1, gpt55: 11, sol56: 19, astra6: 21, claude: 9, google: 1 }
     ];
 
     const UNITS = [
-      { key: "papers",    label: "Papers (224)",      n: 224, sub: 152, edit: 6, unsp: 2, expNo: 1, no: 63, note: "Strict (every linked preprint YES): 145 / 224 (64.7%)." },
-      { key: "talks",     label: "Talks (185)",       n: 185, sub: 127, edit: 3, unsp: 1, expNo: 1, no: 53, note: "Strict (every merged paper in talk YES): 125 / 185 (67.6%)." },
-      { key: "preprints", label: "Preprints (261)",   n: 261, sub: 165, edit: 7, unsp: 2, expNo: 2, no: 85, note: "Exactly two-thirds (174 / 261) of unique arXiv preprints." },
-      { key: "plenary",   label: "Plenary (17)",      n: 17,  sub: 10,  edit: 3, unsp: 0, expNo: 0, no: 4,  note: "Plenary talks: 9 / 13 (69.2%) total · 7 / 13 (53.8%) substantive." },
-      { key: "contrib",   label: "Contributed (207)", n: 207, sub: 142, edit: 3, unsp: 2, expNo: 1, no: 59, note: "Contributed talks: 122 / 172 (70.9%) total · 120 / 172 (69.8%) substantive." }
-    ];
-
-    const PROVIDERS = [
-      { label: "OpenAI only",                 count: 93, color: "var(--c1)" },
-      { label: "OpenAI + Anthropic",          count: 37, color: "var(--c4)" },
-      { label: "Unspecified AI / LLM only",   count: 35, color: "var(--c-none)" },
-      { label: "OpenAI + Google",             count: 5,  color: "var(--c5)" },
-      { label: "OpenAI + Anthropic + Google", count: 3,  color: "var(--c2)" },
-      { label: "OpenAI + Grammarly",          count: 1,  color: "var(--c3)" }
-    ];
-
-    const MODELS = [
-      { label: "GPT-5.6 / Sol",          count: 76, color: "var(--c1)" },
-      { label: "GPT-6 / Astra",          count: 64, color: "var(--c2)" },
-      { label: "ChatGPT / GPT-5.5",      count: 34, color: "var(--c3)" },
-      { label: "Claude Opus (4.6–5.5)",  count: 19, color: "var(--c4)" },
-      { label: "Claude Fable (5 / 5.1)", count: 16, color: "var(--c4)" },
-      { label: "OpenAI Codex",           count: 12, color: "var(--c1)" },
-      { label: "Gemini (incl. Argon)",   count: 6,  color: "var(--c5)" },
-      { label: "Claude Code",            count: 5,  color: "var(--c4)" },
-      { label: "DeepMind / DeepReview",  count: 2,  color: "var(--c5)" }
+      { label: "Accepted Papers",  n: 224, sub: 152, edit: 6, unsp: 2, no: 64, note: "160 / 224 (71.4%) in ≥1 linked preprint · Strict (all linked preprints YES): 145 / 224 (64.7%)." },
+      { label: "Accepted Talks",   n: 185, sub: 127, edit: 3, unsp: 1, no: 54, note: "131 / 185 (70.8%) in ≥1 merged paper · Strict (all merged papers YES): 125 / 185 (67.6%)." },
+      { label: "arXiv Preprints",  n: 261, sub: 165, edit: 7, unsp: 2, no: 87, note: "174 / 261 (66.7%) — exactly two-thirds of linked preprints. 2 preprints explicitly disclaimed substantive AI." },
+      { label: "Plenary Papers",   n: 17,  sub: 10,  edit: 3, unsp: 0, no: 4,  note: "13 / 17 (76.5%) total, 10 / 17 (58.8%) substantive · Plenary talks: 9 / 13 (69.2%) total, 7 / 13 (53.8%) substantive." },
+      { label: "Contributed",      n: 207, sub: 142, edit: 3, unsp: 2, no: 60, note: "147 / 207 (71.0%) total, 142 / 207 (68.6%) substantive · Contributed talks: 122 / 172 (70.9%)." }
     ];
 
     const ROLES_SINGLE = [
-      { label: "Proofs, math & verification", count: 159, pct: 91.4, color: "var(--c1)" },
-      { label: "Writing, editing & figures",  count: 126, pct: 72.4, color: "var(--c2)" },
-      { label: "Literature / bib search",     count: 33,  pct: 19.0, color: "var(--c3)" },
-      { label: "Coding & numerics",           count: 25,  pct: 14.4, color: "var(--c4)" },
-      { label: "Lean 4 formalization",        count: 3,   pct: 1.7,  color: "var(--c5)" },
-      { label: "Unspecified role",            count: 2,   pct: 1.1,  color: "var(--subtle)" }
+      { label: "Proofs, math & verification", count: 159, pct: 91.4, color: "var(--vermilion)" },
+      { label: "Writing, editing & figures",  count: 126, pct: 72.4, color: "var(--prussian)" },
+      { label: "Literature / bib search",     count: 33,  pct: 19.0, color: "var(--ochre)" },
+      { label: "Coding & numerics",           count: 25,  pct: 14.4, color: "var(--pine)" },
+      { label: "Lean 4 formalization",        count: 3,   pct: 1.7,  color: "var(--ink)" },
+      { label: "Unspecified role",            count: 2,   pct: 1.1,  color: "var(--ink-3)" }
     ];
 
     const ROLES_COMBO = [
-      { label: "Proofs + Writing",                   count: 78, pct: 44.8, color: "var(--c1)" },
-      { label: "Proofs / Math only",                 count: 37, pct: 21.3, color: "var(--c2)" },
-      { label: "Proofs + Writing + Lit Review",      count: 21, pct: 12.1, color: "var(--c3)" },
-      { label: "Proofs + Writing + Coding",          count: 8,  pct: 4.6,  color: "var(--c4)" },
-      { label: "Proofs + Writing + Coding + Lit",    count: 6,  pct: 3.4,  color: "var(--c5)" },
-      { label: "Writing / Editing only",             count: 6,  pct: 3.4,  color: "var(--c-warn)" },
-      { label: "Proofs + Coding",                    count: 4,  pct: 2.3,  color: "var(--c4)" },
-      { label: "Other stacks (Lean 4, coding, etc.)",count: 14, pct: 8.0,  color: "var(--subtle)" }
+      { label: "Proofs + Writing",                 count: 78, pct: 44.8, color: "var(--vermilion)" },
+      { label: "Proofs / Math only",               count: 37, pct: 21.3, color: "var(--prussian)" },
+      { label: "Proofs + Writing + Lit Review",    count: 21, pct: 12.1, color: "var(--ochre)" },
+      { label: "Proofs + Writing + Coding",        count: 8,  pct: 4.6,  color: "var(--pine)" },
+      { label: "Proofs + Writing + Coding + Lit",  count: 6,  pct: 3.4,  color: "var(--pine)" },
+      { label: "Writing / Editing only",           count: 6,  pct: 3.4,  color: "var(--ochre)" },
+      { label: "Proofs + Coding",                  count: 4,  pct: 2.3,  color: "var(--prussian)" },
+      { label: "Other stacks (Lean 4, coding…)",   count: 14, pct: 8.0,  color: "var(--ink-3)" }
     ];
 
-    // 1. Dynamic-width responsive Temporal SVG (zero horizontal scroll at any width!)
-    let tempMode = "adoption";
-    let activeMonth = 10; // default Oct '26
-    const tempWrap = document.getElementById("temp-chart");
-    const tempLeg = document.getElementById("temp-legend");
-    const tempInsp = document.getElementById("temp-inspector");
-    const tempDesc = document.getElementById("temp-desc");
+    const PROVIDERS = [
+      { label: "OpenAI only",                 count: 93, color: "var(--vermilion)" },
+      { label: "OpenAI + Anthropic",          count: 37, color: "var(--prussian)" },
+      { label: "Unspecified AI / LLM only",   count: 35, color: "var(--stone)" },
+      { label: "OpenAI + Google",             count: 5,  color: "var(--pine)" },
+      { label: "OpenAI + Anthropic + Google", count: 3,  color: "var(--ink)" },
+      { label: "OpenAI + Grammarly",          count: 1,  color: "var(--ochre)" }
+    ];
 
-    function updateTempInspector() {
+    const MODELS = [
+      { label: "GPT-5.6 / Sol",           count: 76, color: "var(--vermilion)" },
+      { label: "GPT-6 / Astra",           count: 64, color: "var(--vermilion)" },
+      { label: "ChatGPT / GPT-5.5",       count: 34, color: "var(--ochre)" },
+      { label: "Claude Opus (4.6–5.5)",   count: 19, color: "var(--prussian)" },
+      { label: "Claude Fable (5 / 5.1)",  count: 16, color: "var(--prussian)" },
+      { label: "OpenAI Codex",            count: 12, color: "var(--ink)" },
+      { label: "Gemini (incl. Argon)",    count: 6,  color: "var(--pine)" },
+      { label: "Claude Code",             count: 5,  color: "var(--prussian)" },
+      { label: "DeepMind / DeepReview",   count: 2,  color: "var(--pine)" }
+    ];
+
+    // FIG 1: Dynamic-width Editorial Chart
+    let f1Mode = "adoption";
+    let activeMonth = 10;
+    const f1Chart = document.getElementById("f1-chart");
+    const f1Key = document.getElementById("f1-key");
+    const f1Readout = document.getElementById("f1-readout");
+    const f1Note = document.getElementById("f1-note");
+
+    function updateF1Readout() {
       const d = MONTHLY[activeMonth];
-      if (tempMode === "adoption") {
-        tempInsp.innerHTML = `
-          <div class="inspector-title">${d.label} (${d.total} preprints)</div>
-          <div class="inspector-metrics num">
-            <span>Disclosed AI: <strong>${d.yes}/${d.total} (${d.pct}%)</strong></span>
-            <span>Substantive: <strong>${d.sub} (${d.subPct}%)</strong></span>
+      if (f1Mode === "adoption") {
+        f1Readout.innerHTML = `
+          <span class="readout-title">${d.label} (${d.total} preprints)</span>
+          <span class="readout-vals">
+            <span>AI: <strong>${d.yes}/${d.total} (${d.pct}%)</strong></span>
+            <span>Substantive: <strong>${d.sub}</strong></span>
             ${d.other ? `<span>Editorial/Unspec: <strong>${d.other}</strong></span>` : ""}
             <span>No AI: <strong>${d.no}</strong></span>
-          </div>
+          </span>
         `;
       } else {
-        tempInsp.innerHTML = `
-          <div class="inspector-title">${d.label} (${d.yes} AI preprints)</div>
-          <div class="inspector-metrics num">
+        f1Readout.innerHTML = `
+          <span class="readout-title">${d.label} (${d.yes} AI preprints)</span>
+          <span class="readout-vals">
             <span>GPT-5.6/Sol: <strong>${d.sol56}</strong></span>
             <span>GPT-6/Astra: <strong>${d.astra6}</strong></span>
             <span>Claude: <strong>${d.claude}</strong></span>
             <span>GPT-5.5: <strong>${d.gpt55}</strong></span>
             <span>Google: <strong>${d.google}</strong></span>
-          </div>
+          </span>
         `;
       }
     }
 
-    function renderTemporal() {
-      const W = Math.max(280, Math.floor(tempWrap.clientWidth || 340));
-      const narrow = W < 540;
+    function renderFig1() {
+      const W = Math.max(280, Math.floor(f1Chart.clientWidth || 340));
+      const narrow = W < 520;
       const H = narrow ? 236 : 272;
-      const ml = narrow ? 30 : 40;
-      const mr = narrow ? 36 : 46;
+      const ml = narrow ? 28 : 34;
+      const mr = narrow ? 36 : 42;
       const mt = 24;
-      const mb = 30;
+      const mb = 28;
       const pw = W - ml - mr;
       const ph = H - mt - mb;
       const step = pw / MONTHLY.length;
 
-      if (tempMode === "adoption") {
-        tempDesc.textContent = "Tap or hover any month · By initial arXiv ID month (N = 261 preprints)";
-        tempLeg.innerHTML = `
-          <span class="leg-item"><span class="dot" style="background:var(--c1)"></span>Substantive AI</span>
-          <span class="leg-item"><span class="dot" style="background:var(--c3)"></span>Editorial / Unspec</span>
-          <span class="leg-item"><span class="dot" style="background:var(--c-none)"></span>No AI</span>
-          <span class="leg-item"><span class="line-sw" style="background:var(--c2)"></span>% AI</span>
+      const hatchDef = `
+        <defs>
+          <pattern id="noai-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="var(--hatch)" stroke-width="1.5" />
+          </pattern>
+        </defs>
+      `;
+
+      if (f1Mode === "adoption") {
+        f1Note.textContent = "Preprint volume by initial arXiv submission month (bars) overlaid with the share disclosing AI usage (line). Tap or hover any month to inspect exact counts.";
+        f1Key.innerHTML = `
+          <span class="key-item"><span class="swatch" style="background:var(--vermilion)"></span>Substantive AI</span>
+          <span class="key-item"><span class="swatch" style="background:var(--ochre)"></span>Editorial / Unspec</span>
+          <span class="key-item"><span class="swatch swatch-hatch"></span>No AI</span>
+          <span class="key-item"><span class="swatch-line" style="background:var(--ink)"></span>% Disclosed AI</span>
         `;
         const maxV = 90;
-        const barW = Math.max(12, Math.min(38, step * 0.62));
+        const barW = Math.max(12, Math.min(34, step * 0.6));
         const yV = v => mt + ph - (v / maxV) * ph;
         const yP = p => mt + ph - (p / 100) * ph;
 
-        let svg = "";
+        let svg = hatchDef;
         for (const p of [0, 50, 100]) {
           const y = yP(p);
-          svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="var(--border)" stroke-dasharray="${p === 0 ? '' : '3 3'}" />`;
-          svg += `<text x="${W - mr + 5}" y="${y + 4}" font-size="11.5" fill="var(--c2)">${p}%</text>`;
+          svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="${p === 0 ? 'var(--rule-heavy)' : 'var(--rule)'}" stroke-dasharray="${p === 0 ? '' : '2 3'}" />`;
+          svg += `<text x="${W - mr + 5}" y="${y + 4}" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-2)">${p}%</text>`;
         }
         for (const v of [0, 45, 90]) {
-          const y = yV(v);
-          svg += `<text x="${ml - 5}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${v}</text>`;
+          svg += `<text x="${ml - 5}" y="${yV(v) + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-3)">${v}</text>`;
         }
 
         const xJul = ml + 7 * step;
-        svg += `<line x1="${xJul}" y1="${mt}" x2="${xJul}" y2="${mt + ph}" stroke="var(--c-warn)" stroke-dasharray="3 3" />`;
-        svg += `<text x="${Math.min(xJul + 4, W - mr - 92)}" y="${mt - 8}" font-size="11.5" font-weight="700" fill="var(--c-warn)">Jul '26 surge</text>`;
+        svg += `<line x1="${xJul}" y1="${mt}" x2="${xJul}" y2="${mt + ph}" stroke="var(--ink-2)" stroke-dasharray="3 3" />`;
+        svg += `<text x="${Math.min(xJul + 4, W - mr - 98)}" y="${mt - 7}" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--ink)">Jul '26 surge</text>`;
 
         const pts = [];
         MONTHLY.forEach((d, i) => {
@@ -829,59 +930,59 @@
           const yOth = ySub - hOth;
           const yNo = yOth - hNo;
           pts.push([cx, yP(d.pct)]);
-          const isAct = i === activeMonth;
+          const act = i === activeMonth;
           svg += `
             <g class="svg-col" data-i="${i}">
-              <rect x="${ml + i * step}" y="${mt}" width="${step}" height="${ph + mb}" fill="${isAct ? 'var(--card-2)' : 'transparent'}" fill-opacity="${isAct ? '0.75' : '0'}" rx="4" />
-              <rect x="${x}" y="${yNo}" width="${barW}" height="${Math.max(0, hNo)}" fill="var(--c-none)" rx="2" />
-              <rect x="${x}" y="${yOth}" width="${barW}" height="${Math.max(0, hOth)}" fill="var(--c3)" />
-              <rect x="${x}" y="${ySub}" width="${barW}" height="${Math.max(0, hSub)}" fill="var(--c1)" rx="2" />
-              <text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="${isAct ? '700' : '400'}" fill="${isAct ? 'var(--ink)' : 'var(--muted)'}">${narrow ? d.short : d.label}</text>
+              <rect x="${ml + i * step}" y="${mt}" width="${step}" height="${ph + mb}" fill="var(--paper-2)" fill-opacity="${act ? '0.9' : '0'}" />
+              ${hNo > 0 ? `<rect x="${x}" y="${yNo}" width="${barW}" height="${hNo}" fill="url(#noai-hatch)" stroke="var(--hatch)" stroke-width="0.8" />` : ""}
+              ${hOth > 0 ? `<rect x="${x}" y="${yOth}" width="${barW}" height="${hOth}" fill="var(--ochre)" />` : ""}
+              ${hSub > 0 ? `<rect x="${x}" y="${ySub}" width="${barW}" height="${hSub}" fill="var(--vermilion)" />` : ""}
+              <text x="${cx}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${act ? '600' : '400'}" fill="${act ? 'var(--ink)' : 'var(--ink-3)'}">${narrow ? d.short : d.label.replace(" '26", "")}</text>
             </g>
           `;
         });
 
         const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
-        svg += `<path d="${path}" fill="none" stroke="var(--c2)" stroke-width="2.5" stroke-linejoin="round" style="pointer-events:none" />`;
+        svg += `<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" style="pointer-events:none" />`;
         pts.forEach((p, i) => {
-          const isAct = i === activeMonth;
-          svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${isAct ? 5.5 : 3.8}" fill="var(--c2)" stroke="var(--card)" stroke-width="1.8" style="pointer-events:none" />`;
-          if (isAct) {
+          const act = i === activeMonth;
+          svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${act ? 5 : 3.2}" fill="${act ? 'var(--vermilion)' : 'var(--paper)'}" stroke="var(--ink)" stroke-width="1.8" style="pointer-events:none" />`;
+          if (act) {
             const anchor = i >= 9 ? "end" : (i <= 1 ? "start" : "middle");
             const dx = i >= 9 ? 4 : (i <= 1 ? -4 : 0);
             const dy = p[1] < mt + 18 ? 17 : -10;
-            svg += `<text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="var(--c2)" style="pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;">${MONTHLY[i].pct}%</text>`;
+            svg += `<text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="${anchor}" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--ink)" style="pointer-events:none;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;">${MONTHLY[i].pct}%</text>`;
           }
         });
 
-        tempWrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;user-select:none;" role="img" aria-label="Monthly AI adoption surge">${svg}</svg>`;
+        f1Chart.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;user-select:none;" role="img" aria-label="Monthly AI adoption surge">${svg}</svg>`;
       } else {
-        tempDesc.textContent = "Tap or hover any month · Monthly preprint mentions per model generation";
+        f1Note.textContent = "Monthly preprint mentions of major 2026 model generations (multi-label). Notice GPT-5.6 Sol leading July–September and GPT-6 Astra overtaking it in October.";
         const series = [
-          { key: "sol56",  label: "GPT-5.6 / Sol", color: "var(--c1)" },
-          { key: "astra6", label: "GPT-6 / Astra", color: "var(--c2)" },
-          { key: "claude", label: "Claude",        color: "var(--c4)" },
-          { key: "gpt55",  label: "GPT-5.5",       color: "var(--c3)" },
-          { key: "google", label: "Google",        color: "var(--c5)" }
+          { key: "sol56",  label: "GPT-5.6 / Sol", color: "var(--vermilion)", dash: "" },
+          { key: "astra6", label: "GPT-6 / Astra", color: "var(--ink)",       dash: "" },
+          { key: "claude", label: "Claude",        color: "var(--prussian)",  dash: "" },
+          { key: "gpt55",  label: "GPT-5.5",       color: "var(--ochre)",     dash: "4 2" },
+          { key: "google", label: "Google",        color: "var(--pine)",      dash: "2 2" }
         ];
-        tempLeg.innerHTML = series.map(s => `<span class="leg-item"><span class="line-sw" style="background:${s.color}"></span>${s.label}</span>`).join("");
+        f1Key.innerHTML = series.map(s => `<span class="key-item"><span class="swatch-line" style="background:${s.color}"></span>${s.label}</span>`).join("");
 
         const maxV = 38;
         const yV = v => mt + ph - (v / maxV) * ph;
         let svg = "";
         for (const v of [0, 15, 30]) {
           const y = yV(v);
-          svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="var(--border)" stroke-dasharray="${v === 0 ? '' : '3 3'}" />`;
-          svg += `<text x="${ml - 5}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${v}</text>`;
+          svg += `<line x1="${ml}" y1="${y}" x2="${W - mr}" y2="${y}" stroke="${v === 0 ? 'var(--rule-heavy)' : 'var(--rule)'}" stroke-dasharray="${v === 0 ? '' : '2 3'}" />`;
+          svg += `<text x="${ml - 5}" y="${y + 4}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink-3)">${v}</text>`;
         }
 
         MONTHLY.forEach((d, i) => {
           const cx = ml + i * step + step / 2;
-          const isAct = i === activeMonth;
+          const act = i === activeMonth;
           svg += `
             <g class="svg-col" data-i="${i}">
-              <rect x="${ml + i * step}" y="${mt}" width="${step}" height="${ph + mb}" fill="${isAct ? 'var(--card-2)' : 'transparent'}" fill-opacity="${isAct ? '0.8' : '0'}" rx="4" />
-              <text x="${cx}" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="${isAct ? '700' : '400'}" fill="${isAct ? 'var(--ink)' : 'var(--muted)'}">${narrow ? d.short : d.label}</text>
+              <rect x="${ml + i * step}" y="${mt}" width="${step}" height="${ph + mb}" fill="var(--paper-2)" fill-opacity="${act ? '0.9' : '0'}" />
+              <text x="${cx}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="${act ? '600' : '400'}" fill="${act ? 'var(--ink)' : 'var(--ink-3)'}">${narrow ? d.short : d.label.replace(" '26", "")}</text>
             </g>
           `;
         });
@@ -889,155 +990,136 @@
         series.forEach(s => {
           const pts = MONTHLY.map((d, i) => [ml + i * step + step / 2, yV(d[s.key])]);
           const path = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
-          svg += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linejoin="round" style="pointer-events:none" />`;
+          svg += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2" stroke-dasharray="${s.dash}" stroke-linejoin="round" style="pointer-events:none" />`;
           pts.forEach((p, i) => {
             if (MONTHLY[i][s.key] > 0) {
-              svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${i === activeMonth ? 4.8 : 3.2}" fill="${s.color}" stroke="var(--card)" stroke-width="1.5" style="pointer-events:none" />`;
+              svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${i === activeMonth ? 4.5 : 2.8}" fill="${s.color}" stroke="var(--paper)" stroke-width="1.2" style="pointer-events:none" />`;
             }
           });
         });
 
-        tempWrap.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;user-select:none;" role="img" aria-label="Monthly model generation wave">${svg}</svg>`;
+        f1Chart.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;user-select:none;" role="img" aria-label="Monthly model generation wave">${svg}</svg>`;
       }
 
-      tempWrap.querySelectorAll(".svg-col").forEach(g => {
-        const select = () => {
-          activeMonth = +g.dataset.i;
-          renderTemporal();
-        };
-        g.addEventListener("click", select);
-        g.addEventListener("mouseenter", () => { if (window.matchMedia("(hover:hover)").matches) select(); });
+      f1Chart.querySelectorAll(".svg-col").forEach(g => {
+        const pick = () => { activeMonth = +g.dataset.i; renderFig1(); };
+        g.addEventListener("click", pick);
+        g.addEventListener("mouseenter", () => { if (window.matchMedia("(hover:hover)").matches) pick(); });
       });
-      updateTempInspector();
+      updateF1Readout();
     }
 
-    document.querySelectorAll("button[data-temp]").forEach(b => {
+    document.querySelectorAll("button[data-f1]").forEach(b => {
       b.addEventListener("click", () => {
-        document.querySelectorAll("button[data-temp]").forEach(x => x.setAttribute("aria-pressed", "false"));
+        document.querySelectorAll("button[data-f1]").forEach(x => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
-        tempMode = b.dataset.temp;
-        renderTemporal();
+        f1Mode = b.dataset.f1;
+        renderFig1();
       });
     });
 
-    let resizeRaf = 0;
+    let rafId = 0;
     if (typeof ResizeObserver !== "undefined") {
       new ResizeObserver(() => {
-        cancelAnimationFrame(resizeRaf);
-        resizeRaf = requestAnimationFrame(() => renderTemporal());
-      }).observe(tempWrap);
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => renderFig1());
+      }).observe(f1Chart);
     } else {
-      window.addEventListener("resize", renderTemporal);
+      window.addEventListener("resize", renderFig1);
     }
 
-    // 2. Unit Donut
-    const unitPills = document.getElementById("unit-pills");
-    UNITS.forEach((u, i) => {
-      const b = document.createElement("button");
-      b.className = "pill";
-      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-      b.textContent = u.label;
-      b.addEventListener("click", () => {
-        unitPills.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
-        b.setAttribute("aria-pressed", "true");
-        renderDonut(u);
-      });
-      unitPills.appendChild(b);
-    });
-
-    function renderDonut(u) {
-      const yes = u.sub + u.edit + u.unsp;
-      const pct = (100 * yes / u.n).toFixed(1);
-      const segs = [
-        { label: "Substantive AI", count: u.sub, color: "var(--c1)" },
-        { label: "Writing / Lit only", count: u.edit, color: "var(--c3)" },
-        { label: "Unspecified role", count: u.unsp, color: "var(--c4)" },
-        { label: "Explicit No Substantive", count: u.expNo, color: "var(--c2)" },
-        { label: "No AI disclosed", count: u.no, color: "var(--c-none)" }
-      ].filter(s => s.count > 0);
-
-      const R = 64, C = 2 * Math.PI * R;
-      let off = 0, arcs = "";
-      segs.forEach(s => {
-        const len = (s.count / u.n) * C;
-        arcs += `<circle cx="84" cy="84" r="${R}" fill="none" stroke="${s.color}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 84 84)" />`;
-        off += len;
-      });
-      document.getElementById("donut-svg").innerHTML = `
-        <svg width="168" height="168" viewBox="0 0 168 168" style="display:block;flex-shrink:0;">
-          ${arcs}
-          <text x="84" y="81" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">${pct}%</text>
-          <text x="84" y="100" text-anchor="middle" font-size="12" fill="var(--muted)">${yes} / ${u.n}</text>
-        </svg>
-      `;
-      document.getElementById("donut-stats").innerHTML = segs.map(s => `
-        <div class="stat-row">
-          <span class="leg-item"><span class="dot" style="background:${s.color}"></span>${s.label}</span>
-          <span class="mono" style="font-weight:600;">${s.count} (${(100 * s.count / u.n).toFixed(1)}%)</span>
-        </div>
-      `).join("") + `<div class="stat-note">${u.note}</div>`;
-    }
-
-    // 3. Providers & Specific Models (label-above-bar)
-    let activeProv = 0;
-    function renderProviders() {
-      const bar = document.getElementById("prov-bar");
-      bar.innerHTML = PROVIDERS.map((p, i) => `
-        <div class="seg-piece ${i === activeProv ? 'active' : ''}" data-pi="${i}" style="width:${(100 * p.count / 174).toFixed(2)}%;background:${p.color};" title="${p.label}: ${p.count}"></div>
-      `).join("");
-      const p = PROVIDERS[activeProv];
-      document.getElementById("prov-inspector").innerHTML = `
-        <span class="leg-item"><span class="dot" style="background:${p.color}"></span><strong style="color:var(--ink)">${p.label}</strong></span>
-        <span class="mono"><strong>${p.count}</strong> / 174 (${(100 * p.count / 174).toFixed(1)}%)</span>
-      `;
-      bar.querySelectorAll(".seg-piece").forEach(el => {
-        const pick = () => { activeProv = +el.dataset.pi; renderProviders(); };
-        el.addEventListener("click", pick);
-        el.addEventListener("mouseenter", () => { if (window.matchMedia("(hover:hover)").matches) pick(); });
-      });
-    }
-
-    function renderBarList(elId, rows, maxVal, denom) {
-      document.getElementById(elId).innerHTML = rows.map(r => {
-        const pct = r.pct !== undefined ? r.pct : +(100 * r.count / denom).toFixed(1);
-        const w = Math.max(2, (r.count / maxVal) * 100);
+    // FIG 2: Proportional Ink Strips
+    let activeUnit = 0;
+    function renderFig2() {
+      const wrap = document.getElementById("f2-strips");
+      wrap.innerHTML = UNITS.map((u, i) => {
+        const yes = u.sub + u.edit + u.unsp;
+        const pct = (100 * yes / u.n).toFixed(1);
         return `
-          <div class="bar-row">
-            <div class="bar-row-top">
-              <span class="bar-label">${r.label}</span>
-              <span class="bar-val num"><strong>${r.count}</strong> (${pct}%)</span>
+          <div class="strip-row ${i === activeUnit ? 'active' : ''}" data-u="${i}">
+            <div class="strip-top">
+              <span class="strip-name">${u.label}<small class="mono">N=${u.n}</small></span>
+              <span class="strip-pct mono">${pct}% (${yes}/${u.n})</span>
             </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%;background:${r.color};"></div></div>
+            <div class="strip-bar">
+              <div class="strip-seg" style="width:${(100 * u.sub / u.n).toFixed(2)}%;background:var(--vermilion)"></div>
+              ${u.edit ? `<div class="strip-seg" style="width:${(100 * u.edit / u.n).toFixed(2)}%;background:var(--ochre)"></div>` : ""}
+              ${u.unsp ? `<div class="strip-seg" style="width:${(100 * u.unsp / u.n).toFixed(2)}%;background:var(--prussian)"></div>` : ""}
+              <div class="strip-seg strip-seg-no" style="width:${(100 * u.no / u.n).toFixed(2)}%"></div>
+            </div>
+            <div class="strip-sub mono">
+              <span>Substantive: ${u.sub} (${(100 * u.sub / u.n).toFixed(1)}%)</span>
+              ${u.edit ? `<span>Writing-only: ${u.edit}</span>` : ""}
+              ${u.unsp ? `<span>Unspec: ${u.unsp}</span>` : ""}
+              <span>None: ${u.no}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+      const u = UNITS[activeUnit];
+      document.getElementById("f2-readout").innerHTML = `<span class="readout-title">${u.label}</span><span class="readout-vals">${u.note}</span>`;
+      wrap.querySelectorAll(".strip-row").forEach(el => {
+        el.addEventListener("click", () => { activeUnit = +el.dataset.u; renderFig2(); });
+      });
+    }
+
+    // FIG 3 & 4: Cleveland Dot-and-Rule Ledger Renderer
+    function renderLedger(targetId, rows, maxVal, denom) {
+      document.getElementById(targetId).innerHTML = rows.map(r => {
+        const pct = r.pct !== undefined ? r.pct : +(100 * r.count / denom).toFixed(1);
+        const w = Math.max(1.5, (r.count / maxVal) * 100);
+        return `
+          <div class="ledger-row">
+            <div class="ledger-top">
+              <span class="ledger-label">${r.label}</span>
+              <span class="ledger-num mono"><strong>${r.count}</strong> · ${pct}%</span>
+            </div>
+            <div class="stem-track">
+              <div class="stem-rail"></div>
+              <div class="stem-line" style="width:${w.toFixed(1)}%;background:${r.color}"></div>
+              <div class="stem-dot" style="background:${r.color}"></div>
+            </div>
           </div>
         `;
       }).join("");
     }
 
-    let roleMode = "single";
-    function renderRoles() {
-      if (roleMode === "single") {
-        renderBarList("role-list", ROLES_SINGLE, 174, 174);
-      } else {
-        renderBarList("role-list", ROLES_COMBO, 85, 174);
-      }
+    let f3Mode = "single";
+    function renderFig3() {
+      if (f3Mode === "single") renderLedger("f3-ledger", ROLES_SINGLE, 174, 174);
+      else renderLedger("f3-ledger", ROLES_COMBO, 85, 174);
     }
-    document.querySelectorAll("button[data-roleview]").forEach(b => {
+    document.querySelectorAll("button[data-f3]").forEach(b => {
       b.addEventListener("click", () => {
-        document.querySelectorAll("button[data-roleview]").forEach(x => x.setAttribute("aria-pressed", "false"));
+        document.querySelectorAll("button[data-f3]").forEach(x => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
-        roleMode = b.dataset.roleview;
-        renderRoles();
+        f3Mode = b.dataset.f3;
+        renderFig3();
       });
     });
 
-    // 4. Full 261-preprint searchable mobile card explorer
-    let ALL_RECORDS = [];
-    let expFilter = "all";
-    let expProvider = "ALL";
-    let expQuery = "";
-    let expLimit = 20;
+    // FIG 4: Providers & Named Models
+    function renderFig4() {
+      document.getElementById("f4-strip").innerHTML = PROVIDERS.map(p => `
+        <div class="prov-slice" style="width:${(100 * p.count / 174).toFixed(2)}%;background:${p.color}" title="${p.label}: ${p.count} (${(100 * p.count / 174).toFixed(1)}%)"></div>
+      `).join("");
 
-    const ROLE_NAMES = {
+      document.getElementById("f4-table").innerHTML = PROVIDERS.map(p => `
+        <tr>
+          <td><span class="key-item"><span class="swatch" style="background:${p.color}"></span>${p.label}</span></td>
+          <td class="r mono"><strong>${p.count}</strong> / 174</td>
+          <td class="r mono" style="color:var(--ink-3);padding-left:10px;">${(100 * p.count / 174).toFixed(1)}%</td>
+        </tr>
+      `).join("");
+
+      renderLedger("f4-models", MODELS, 82, 174);
+    }
+
+    // APPENDIX: Annotated Bibliography Index
+    let ALL_RECORDS = [];
+    let expFilter = "all", expProv = "ALL", expQuery = "", expLimit = 20;
+
+    const ROLE_TXT = {
       proofs_math: "Proofs / Math",
       writing_editing: "Writing / Editing",
       literature_review: "Lit Review",
@@ -1045,19 +1127,19 @@
       formalization: "Lean 4",
       other_or_unspecified: "Unspecified"
     };
-    const STATUS_META = {
-      sub:   { label: "Substantive AI", color: "var(--c1)" },
-      edit:  { label: "Writing Only",   color: "var(--c3)" },
-      unsp:  { label: "AI (Unspec.)",   color: "var(--c4)" },
-      expno: { label: "Explicit No AI", color: "var(--c2)" },
-      no:    { label: "No Disclosure",  color: "var(--c-none)" }
+    const STAMPS = {
+      sub:   ["Substantive AI", "stamp-sub"],
+      edit:  ["Writing Only", "stamp-edit"],
+      unsp:  ["AI (Unspec.)", "stamp-unsp"],
+      expno: ["Explicit No AI", "stamp-expno"],
+      no:    ["No Disclosure", "stamp-no"]
     };
 
-    function escHtml(s) {
+    function esc(s) {
       return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    function renderExplorer() {
+    function renderBib() {
       const q = expQuery.trim().toLowerCase();
       const filtered = ALL_RECORDS.filter(r => {
         if (expFilter === "plenary" && !r.plenary) return false;
@@ -1065,7 +1147,7 @@
         if (expFilter === "edit" && r.status !== "edit") return false;
         if (expFilter === "unsp" && r.status !== "unsp") return false;
         if (expFilter === "no" && r.status !== "no" && r.status !== "expno") return false;
-        if (expProvider !== "ALL" && !r.provs.includes(expProvider)) return false;
+        if (expProv !== "ALL" && !r.provs.includes(expProv)) return false;
         if (q) {
           const hay = (r.id + " " + r.title + " " + r.authors + " " + r.models.join(" ") + " " + r.quote).toLowerCase();
           if (!hay.includes(q)) return false;
@@ -1074,35 +1156,34 @@
       });
 
       const shown = filtered.slice(0, expLimit);
-      document.getElementById("exp-count").textContent = `Showing ${shown.length} of ${filtered.length} matching preprints`;
+      document.getElementById("exp-count").textContent = `Showing ${shown.length} of ${filtered.length} preprints`;
 
-      const list = document.getElementById("paper-list");
+      const list = document.getElementById("bib-list");
       if (!shown.length) {
-        list.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">No preprints match your current filters.</div>`;
+        list.innerHTML = `<div class="mono" style="padding:20px 0;color:var(--ink-3);font-size:12.5px;">No matching preprints.</div>`;
       } else {
         list.innerHTML = shown.map(r => {
-          const st = STATUS_META[r.status] || STATUS_META.no;
-          const chips = [
-            ...r.roles.map(x => ROLE_NAMES[x] || x),
-            ...r.models.slice(0, 4)
-          ];
-          const detailText = r.quote || r.reason;
+          const [stLabel, stClass] = STAMPS[r.status] || STAMPS.no;
+          const parts = [];
+          if (r.roles.length) parts.push("Roles: " + r.roles.map(x => ROLE_TXT[x] || x).join(", "));
+          if (r.models.length) parts.push("Models: " + r.models.slice(0, 4).join(", "));
+          const txt = r.quote || r.reason;
           return `
-            <article class="paper-card">
-              <div class="paper-top">
-                <div class="paper-badges">
-                  <span class="badge"><span class="dot" style="background:${st.color};width:8px;height:8px;border-radius:99px;"></span>${st.label}</span>
-                  ${r.plenary ? `<span class="badge badge-plenary">Plenary</span>` : ""}
+            <article class="bib-entry">
+              <div class="bib-meta mono">
+                <div>
+                  <span class="stamp ${stClass}">${stLabel}</span>
+                  ${r.plenary ? `<span class="stamp stamp-plenary">Plenary</span>` : ""}
                 </div>
-                <a class="mono" style="font-size:12.5px;font-weight:600;" href="https://arxiv.org/abs/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">arXiv:${escHtml(r.id)} ↗</a>
+                <a href="https://arxiv.org/abs/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">arXiv:${esc(r.id)} ↗</a>
               </div>
-              <div class="paper-title">${escHtml(r.title)}</div>
-              <div class="paper-authors">${escHtml(r.authors)}</div>
-              ${chips.length ? `<div class="chip-row">${chips.map(c => `<span class="chip">${escHtml(c)}</span>`).join("")}</div>` : ""}
-              ${detailText ? `
-                <details class="quote-details">
-                  <summary>${r.quote ? "Read verbatim AI statement" : "Audit note"}</summary>
-                  <div class="quote-box">${escHtml(detailText)}</div>
+              <div class="bib-title">${esc(r.title)}</div>
+              <div class="bib-authors">${esc(r.authors)}</div>
+              ${parts.length ? `<div class="bib-tags mono">${esc(parts.join("  ·  "))}</div>` : ""}
+              ${txt ? `
+                <details class="bib-quote">
+                  <summary>${r.quote ? "+ Verbatim AI statement" : "+ Audit note"}</summary>
+                  <blockquote>${esc(txt)}</blockquote>
                 </details>
               ` : ""}
             </article>
@@ -1110,53 +1191,38 @@
         }).join("");
       }
 
-      const moreWrap = document.getElementById("load-more-wrap");
-      const moreBtn = document.getElementById("load-more-btn");
+      const mw = document.getElementById("more-wrap");
+      const mb = document.getElementById("more-btn");
       if (filtered.length > shown.length) {
-        moreWrap.style.display = "flex";
-        moreBtn.textContent = `Show ${Math.min(30, filtered.length - shown.length)} more (${filtered.length - shown.length} remaining)`;
+        mw.style.display = "block";
+        mb.textContent = `Show ${Math.min(30, filtered.length - shown.length)} more (${filtered.length - shown.length} remaining)`;
       } else {
-        moreWrap.style.display = "none";
+        mw.style.display = "none";
       }
     }
 
-    document.querySelectorAll("#exp-pills button").forEach(b => {
+    document.querySelectorAll("#exp-tabs button").forEach(b => {
       b.addEventListener("click", () => {
-        document.querySelectorAll("#exp-pills button").forEach(x => x.setAttribute("aria-pressed", "false"));
+        document.querySelectorAll("#exp-tabs button").forEach(x => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
         expFilter = b.dataset.ef;
         expLimit = 20;
-        renderExplorer();
+        renderBib();
       });
     });
-    document.getElementById("q-provider").addEventListener("change", e => {
-      expProvider = e.target.value;
-      expLimit = 20;
-      renderExplorer();
-    });
-    document.getElementById("q-search").addEventListener("input", e => {
-      expQuery = e.target.value;
-      expLimit = 20;
-      renderExplorer();
-    });
-    document.getElementById("load-more-btn").addEventListener("click", () => {
-      expLimit += 30;
-      renderExplorer();
-    });
+    document.getElementById("q-prov").addEventListener("change", e => { expProv = e.target.value; expLimit = 20; renderBib(); });
+    document.getElementById("q-search").addEventListener("input", e => { expQuery = e.target.value; expLimit = 20; renderBib(); });
+    document.getElementById("more-btn").addEventListener("click", () => { expLimit += 30; renderBib(); });
 
-    // Initial renders
-    renderTemporal();
-    renderDonut(UNITS[0]);
-    renderProviders();
-    renderBarList("model-list", MODELS, 80, 174);
-    renderRoles();
+    renderFig1();
+    renderFig2();
+    renderFig3();
+    renderFig4();
 
     fetch("data.json")
       .then(r => r.json())
-      .then(d => { ALL_RECORDS = d.records || []; renderExplorer(); })
-      .catch(() => {
-        document.getElementById("exp-count").textContent = "Could not load data.json (open via HTTP / GitHub Pages).";
-      });
+      .then(d => { ALL_RECORDS = d.records || []; renderBib(); })
+      .catch(() => { document.getElementById("exp-count").textContent = "Could not load data.json."; });
   </script>
 </body>
 </html>
