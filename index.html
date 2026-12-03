@@ -576,7 +576,7 @@
               <p class="card-desc">Substantive research AI vs. writing-only vs. no disclosure</p>
             </div>
           </div>
-          <div class="pills-scroll" id="unit-pills" style="margin-bottom:14px;"></div>
+          <div class="pills" id="unit-pills" style="margin-bottom:14px;"></div>
           <div class="donut-layout">
             <div id="donut-svg"></div>
             <div class="donut-stats" id="donut-stats"></div>
@@ -627,7 +627,7 @@
         </div>
         <div class="explorer-controls">
           <div class="search-row">
-            <input id="q-search" class="search-input" type="search" placeholder="Search title, author, arXiv ID, model, or quote…" autocomplete="off" />
+            <input id="q-search" class="search-input" type="search" placeholder="Search title, author, arXiv ID, model…" autocomplete="off" />
             <select id="q-provider" class="select-input" aria-label="Filter by provider">
               <option value="ALL">All providers</option>
               <option value="OpenAI">OpenAI (ChatGPT / GPT / Codex)</option>
@@ -636,7 +636,7 @@
               <option value="Unspecified">Unspecified AI / LLM</option>
             </select>
           </div>
-          <div class="pills-scroll" id="exp-pills">
+          <div class="pills" id="exp-pills">
             <button class="pill" aria-pressed="true" data-ef="all">All (261)</button>
             <button class="pill" aria-pressed="false" data-ef="plenary">Plenary (22)</button>
             <button class="pill" aria-pressed="false" data-ef="sub">Substantive AI (165)</button>
@@ -846,10 +846,11 @@
         pts.forEach((p, i) => {
           const isAct = i === activeMonth;
           svg += `<circle cx="${p[0]}" cy="${p[1]}" r="${isAct ? 5.5 : 3.8}" fill="var(--c2)" stroke="var(--card)" stroke-width="1.8" style="pointer-events:none" />`;
-          if (i === 0 || i === 10 || (isAct && i !== 0 && i !== 10)) {
-            const dx = i === 10 ? -6 : (i === 0 ? 4 : 0);
-            const dy = p[1] < mt + 18 ? 16 : -9;
-            svg += `<text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--c2)" style="pointer-events:none">${MONTHLY[i].pct}%</text>`;
+          if (isAct) {
+            const anchor = i >= 9 ? "end" : (i <= 1 ? "start" : "middle");
+            const dx = i >= 9 ? 4 : (i <= 1 ? -4 : 0);
+            const dy = p[1] < mt + 18 ? 17 : -10;
+            svg += `<text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="var(--c2)" style="pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;">${MONTHLY[i].pct}%</text>`;
           }
         });
 
@@ -919,8 +920,12 @@
       });
     });
 
+    let resizeRaf = 0;
     if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(() => renderTemporal()).observe(tempWrap);
+      new ResizeObserver(() => {
+        cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => renderTemporal());
+      }).observe(tempWrap);
     } else {
       window.addEventListener("resize", renderTemporal);
     }
